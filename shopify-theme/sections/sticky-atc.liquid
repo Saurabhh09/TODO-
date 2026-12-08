@@ -1,0 +1,35 @@
+{%- if template.name == 'index' or template.name == 'product' -%}
+  {%- assign sticky_product = settings.hero_product -%}
+  {%- if template.name == 'product' and product != blank -%}
+    {%- assign sticky_product = product -%}
+  {%- endif -%}
+  {%- assign sticky_variant = sticky_product.selected_or_first_available_variant -%}
+
+  <div
+    class="sticky-atc"
+    data-sticky-atc
+    data-visible="false"
+    aria-hidden="true"
+  >
+    <div class="sticky-atc__info">
+      <div class="sticky-atc__title">{{ sticky_product.title | default: '3D pop-up Christmas cards (Pack of 4)' }}</div>
+      <div class="sticky-atc__price tabular-nums" data-sticky-price>
+        {%- if sticky_variant.price > 0 -%}
+          {{ sticky_variant.price | money_without_trailing_zeros }}
+        {%- else -%}
+          {{ settings.hero_price_todo | default: 'TODO: ₹ Selling price' }}
+        {%- endif -%}
+      </div>
+    </div>
+    <button type="button" class="btn-primary sticky-atc__btn" data-sticky-atc-trigger tabindex="-1">
+      Add to cart
+    </button>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Mobile sticky bar",
+  "settings": []
+}
+{% endschema %}

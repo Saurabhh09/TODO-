@@ -1,0 +1,107 @@
+{
+  "sections": {
+    "hero_product": {
+      "type": "hero-product",
+      "settings": {
+        "variant_label": "Pack option"
+      }
+    },
+    "card_opening": {
+      "type": "card-opening",
+      "settings": {
+        "heading": "How the card opens"
+      }
+    },
+    "pack_contents": {
+      "type": "pack-contents",
+      "settings": {
+        "heading": "What's in the pack"
+      }
+    },
+    "gifting_uses": {
+      "type": "gifting-uses",
+      "settings": {
+        "heading": "Three ways people gift this pack"
+      }
+    },
+    "delivery_returns": {
+      "type": "delivery-returns",
+      "settings": {
+        "heading": "Delivery and returns"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order arrive?",
+            "answer": "TODO: Confirm dispatch & India delivery timeline in Theme Settings. Orders placed by the cutoff date ship for pre-Christmas arrival; orders after that ship for New Year gifting."
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "How do I track my parcel?",
+            "answer": "Once dispatched, Shopify sends a tracking link by email/SMS. You can also check status anytime on our Track my order page."
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Why is Cash on Delivery not available?",
+            "answer": "We accept prepaid orders only via Razorpay (UPI apps like GPay, PhonePe, Paytm, plus cards and netbanking) so parcels dispatch without courier COD delays."
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "What if a card arrives bent or damaged?",
+            "answer": "TODO: Confirm exact damage replacement window in Theme Settings (for example, share an unboxing photo via email or WhatsApp within 48 hours of delivery)."
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Can I ship directly to a friend or Secret Santa match?",
+            "answer": "Yes. Enter their name, phone number, and delivery address at checkout. You can add a short note in the cart drawer before paying."
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Are envelopes included with all 4 cards?",
+            "answer": "TODO: Confirm whether 4 matching envelopes and blank message inserts are packed with every 4-card set."
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "Do you deliver outside India?",
+            "answer": "No, this store ships within India only."
+          }
+        }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5", "q6", "q7"],
+      "settings": {
+        "heading": "Common questions"
+      }
+    },
+    "addon_products": {
+      "type": "addon-products",
+      "settings": {
+        "heading": "Add to your order"
+      }
+    }
+  },
+  "order": [
+    "hero_product",
+    "card_opening",
+    "pack_contents",
+    "gifting_uses",
+    "delivery_returns",
+    "faq",
+    "addon_products"
+  ]
+}

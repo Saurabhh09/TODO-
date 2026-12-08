@@ -1,0 +1,38 @@
+{%- assign store_label = settings.store_name | default: 'TODO: Store name' -%}
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="{{ routes.root_url | default: '/' }}" class="site-header__brand">
+      {{ store_label }}
+    </a>
+
+    <nav class="site-header__nav" aria-label="Primary">
+      <a href="#how-it-opens">How it opens</a>
+      <a href="#whats-in-pack">In the pack</a>
+      <a href="#delivery-returns">Delivery</a>
+      <a href="#faq">FAQ</a>
+      <a href="/pages/track-order">{{ 'sections.header.track_order' | t }}</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <a href="/pages/track-order" class="site-header__track-mobile">{{ 'sections.header.track_order' | t }}</a>
+      <button
+        type="button"
+        class="cart-trigger"
+        data-cart-drawer-open
+        aria-controls="CartDrawer"
+        aria-expanded="false"
+      >
+        {% render 'icon', name: 'cart' %}
+        <span>{{ 'sections.header.cart' | t }}</span>
+        <span class="cart-trigger__count tabular-nums" data-cart-count>{{ cart.item_count | default: 0 }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": []
+}
+{% endschema %}

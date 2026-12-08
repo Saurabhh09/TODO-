@@ -1,0 +1,71 @@
+<section class="page-section" id="delivery-returns" data-section-id="{{ section.id }}">
+  <div class="container">
+    <h2 class="section-heading">{{ section.settings.heading | default: 'Delivery and returns' }}</h2>
+    <p class="section-intro">
+      {{ section.settings.intro | default: 'India-only prepaid shipping. Confirm all TODO timelines before enabling live ads.' }}
+    </p>
+
+    <div class="policy-split">
+      <div class="policy-box paper-sheet">
+        <h3>Shipping across India</h3>
+        <div class="policy-rows">
+          <div class="policy-row">
+            <span class="policy-row__label">Christmas order cutoff</span>
+            <strong>{{ settings.order_cutoff_display | default: 'TODO: Order-by date' }} ({{ settings.order_cutoff_date | default: '2026-12-19' }})</strong>
+          </div>
+          <div class="policy-row">
+            <span class="policy-row__label">Dispatch &amp; delivery</span>
+            <span>{{ settings.dispatch_days_text | default: 'TODO: Dispatches in X business days' }} · {{ settings.delivery_days_text | default: 'TODO: Delivered in X–Y days across India' }}</span>
+          </div>
+          <div class="policy-row">
+            <span class="policy-row__label">Shipping fee</span>
+            <span>{{ settings.shipping_charge_text | default: 'TODO: Shipping charge' }}</span>
+          </div>
+          <div class="policy-row">
+            <span class="policy-row__label">Payment method</span>
+            <span>{{ settings.payment_note | default: 'Prepaid only via Razorpay (UPI, cards, netbanking). Cash on Delivery is off.' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="policy-box paper-sheet">
+        <h3>Damaged items &amp; returns</h3>
+        <div class="policy-rows">
+          <div class="policy-row">
+            <span class="policy-row__label">Returns &amp; transit damage</span>
+            <span>{{ settings.return_damage_terms | default: 'TODO: Confirm damaged-in-transit replacement window and return eligibility.' }}</span>
+          </div>
+          <div class="policy-row">
+            <span class="policy-row__label">Where to reach us</span>
+            <span>Email: {{ settings.support_email | default: 'TODO: support@yourdomain.in' }} · Phone: {{ settings.support_phone | default: 'TODO: +91 XXXXXXXXXX' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Delivery and returns",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Delivery and returns"
+    },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Intro line",
+      "default": "India-only prepaid shipping. Confirm all TODO timelines before running ads."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Delivery and returns"
+    }
+  ]
+}
+{% endschema %}

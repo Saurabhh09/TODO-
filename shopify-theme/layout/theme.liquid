@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_snow | default: '#F6FAFB' }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- assign store_label = settings.store_name | default: 'TODO: Store name' -%}
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains store_label %} &ndash; {{ store_label }}{% endunless -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Young+Serif&display=swap"
+      rel="stylesheet"
+    >
+
+    <style>
+      :root {
+        --color-snow: {{ settings.color_snow | default: '#F6FAFB' }};
+        --color-pine: {{ settings.color_pine | default: '#17463A' }};
+        --color-cranberry: {{ settings.color_cranberry | default: '#B3203A' }};
+        --color-brass: {{ settings.color_brass | default: '#C79A2E' }};
+        --color-ink: {{ settings.color_ink | default: '#14201C' }};
+        --font-display: 'Young Serif', Georgia, serif;
+        --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+    </style>
+
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+
+    {{ content_for_header }}
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      window.shopUrl = '{{ request.origin }}';
+      window.routes = {
+        cart_url: '{{ routes.cart_url | default: "/cart" }}',
+        cart_add_url: '{{ routes.cart_add_url | default: "/cart/add" }}',
+        cart_change_url: '{{ routes.cart_change_url | default: "/cart/change" }}',
+        cart_update_url: '{{ routes.cart_update_url | default: "/cart/update" }}'
+      };
+      window.themeCutoff = {
+        cutoffDate: {{ settings.order_cutoff_date | default: '2026-12-19' | json }},
+        forceNewYear: {{ settings.force_new_year_mode | default: false | json }},
+        christmasAnnouncement: {{ settings.christmas_announcement | json }},
+        newYearAnnouncement: {{ settings.new_year_announcement | json }},
+        christmasBuybox: {{ settings.christmas_buybox_cutoff | json }},
+        newYearBuybox: {{ settings.new_year_buybox_cutoff | json }}
+      };
+    </script>
+    <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+  </head>
+
+  <body class="paper-canvas" data-cutoff-date="{{ settings.order_cutoff_date | default: '2026-12-19' }}">
+    <a class="skip-to-content-link visually-hidden" href="#MainContent">
+      {{ 'general.accessibility.skip_to_content' | t }}
+    </a>
+
+    {% section 'announcement-bar' %}
+    {% section 'header' %}
+
+    <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'footer' %}
+    {% section 'sticky-atc' %}
+    {% section 'cart-drawer' %}
+  </body>
+</html>

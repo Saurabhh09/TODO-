@@ -1,0 +1,110 @@
+<section class="page-section page-section--winter-frost" id="how-it-opens" data-section-id="{{ section.id }}">
+  <div class="container card-opening__grid">
+    <div class="card-stage" data-card-stage data-open="false">
+      <div class="card-stage__media">
+        {%- if section.settings.opening_video != blank -%}
+          {{ section.settings.opening_video | video_tag: autoplay: false, loop: true, muted: true, playsinline: true, controls: true, class: 'hero-media__img' }}
+        {%- elsif section.settings.opening_gif != blank -%}
+          <img
+            src="{{ section.settings.opening_gif | image_url: width: 900 }}"
+            width="900"
+            height="675"
+            alt="{{ section.settings.opening_media_alt | default: '3D pop-up card opening from flat to standing scene' | escape }}"
+            class="hero-media__img"
+            loading="lazy"
+          >
+        {%- else -%}
+          <div class="popup-craft-demo" aria-live="polite">
+            <div class="popup-craft-demo__back">
+              <span class="placeholder-frame__tag">3D Christmas Tree &amp; Santa Express fold</span>
+            </div>
+            <div class="popup-craft-demo__scene popup-craft-demo__scene--photo">
+              <img
+                src="{{ 'hero-card-2.webp' | asset_url }}"
+                width="680"
+                height="680"
+                alt="3D pop-up Christmas tree and Santa Express train card standing open"
+                loading="lazy"
+              >
+            </div>
+            <div class="popup-craft-demo__base">
+              <span class="card-stage__note">Replace with unboxing video/GIF in Theme Editor</span>
+              <span class="placeholder-frame__tag">180° fold</span>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.opening_video == blank and section.settings.opening_gif == blank -%}
+        <div class="card-stage__controls">
+          <button
+            type="button"
+            class="btn-secondary"
+            data-card-toggle
+            aria-pressed="false"
+          >
+            Open the card
+          </button>
+          <span class="card-stage__note">Folds flat to mail · Stands up when opened</span>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div>
+      <h2 class="section-heading">{{ section.settings.heading | default: 'How the card opens' }}</h2>
+      <p class="section-intro">
+        {{ section.settings.body | default: 'Each card arrives flat inside its envelope. As the recipient opens the cover to 180 degrees, the die-cut Christmas tree, Santa Express train, and winter scene lift into a standing display.' }}
+      </p>
+      <p style="font-size: 0.9375rem; color: var(--color-ink-muted);">
+        {{ section.settings.note | default: 'Space inside each card is blank for your handwritten message. You can also upload a short unboxing video or GIF directly in Theme Editor.' }}
+      </p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "How it opens",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How the card opens"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Description",
+      "default": "Each card arrives flat inside its envelope. As the recipient opens the cover to 180 degrees, the die-cut Christmas tree, Santa Express train, and winter scene lift into a standing display."
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Secondary note",
+      "default": "Space inside each card is blank for your handwritten message."
+    },
+    {
+      "type": "video",
+      "id": "opening_video",
+      "label": "Real card opening video (MP4)"
+    },
+    {
+      "type": "image_picker",
+      "id": "opening_gif",
+      "label": "Or card opening GIF / image"
+    },
+    {
+      "type": "text",
+      "id": "opening_media_alt",
+      "label": "Alt text for opening media",
+      "default": "3D pop-up card opening from flat to standing scene"
+    }
+  ],
+  "presets": [
+    {
+      "name": "How it opens"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,126 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+
+<section class="hero-product hero-product--winter" data-section-id="{{ section.id }}">
+  <div class="container hero-product__grid">
+    <div class="hero-media">
+      <div class="hero-media__stage paper-sheet--layered hero-media__stage--winter" data-gallery-stage>
+        {%- if product.featured_media != blank -%}
+          <img
+            src="{{ product.featured_media | image_url: width: 960 }}"
+            width="960"
+            height="960"
+            alt="{{ product.featured_media.alt | default: product.title | escape }}"
+            class="hero-media__img hero-media__img--contain"
+            fetchpriority="high"
+            loading="eager"
+          >
+        {%- elsif product.preview_asset != blank -%}
+          <img
+            src="{{ product.preview_asset | asset_url }}"
+            width="724"
+            height="724"
+            alt="{{ product.title | escape }}"
+            class="hero-media__img hero-media__img--contain"
+            fetchpriority="high"
+            loading="eager"
+          >
+        {%- else -%}
+          {% render 'placeholder-media', label: 'PLACEHOLDER: Product photo', sublabel: 'Upload product photography in Shopify Admin > Products' %}
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="hero-buybox paper-sheet hero-buybox--winter">
+      <h1 class="hero-buybox__title">{{ product.title }}</h1>
+
+      <div class="hero-buybox__price-row">
+        {% render 'price', product: product %}
+        <span class="price-tax-note">Incl. taxes · {{ settings.shipping_charge_text | default: 'TODO: Shipping charge' }}</span>
+      </div>
+
+      {%- if product.description != blank -%}
+        <div class="rte" style="margin-bottom: 16px; color: var(--color-ink-muted);">
+          {{ product.description }}
+        </div>
+      {%- endif -%}
+
+      <form
+        method="post"
+        action="{{ routes.cart_add_url | default: '/cart/add' }}"
+        class="product-form"
+        data-product-form
+        data-primary-atc-form
+      >
+        <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id-input>
+
+        {%- if product.variants.size > 1 -%}
+          <fieldset class="variant-group">
+            <legend class="variant-group__legend">Option</legend>
+            <div class="variant-options">
+              {%- for variant in product.variants -%}
+                <div class="variant-option">
+                  <input
+                    type="radio"
+                    id="pdp-variant-{{ variant.id }}"
+                    name="variant_selector"
+                    value="{{ variant.id }}"
+                    data-variant-price="{{ variant.price | money_without_trailing_zeros }}"
+                    data-variant-available="{{ variant.available }}"
+                    {% if variant.id == current_variant.id %}checked{% endif %}
+                    {% unless variant.available %}disabled{% endunless %}
+                  >
+                  <label for="pdp-variant-{{ variant.id }}">{{ variant.title }}</label>
+                </div>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endif -%}
+
+        <div class="buy-actions">
+          <div class="qty-stepper" data-quantity-stepper>
+            <button type="button" class="qty-stepper__btn" data-qty-minus aria-label="Decrease quantity">−</button>
+            <input
+              type="number"
+              name="quantity"
+              value="1"
+              min="1"
+              max="20"
+              aria-label="Quantity"
+              class="qty-stepper__input tabular-nums"
+              data-qty-input
+            >
+            <button type="button" class="qty-stepper__btn" data-qty-plus aria-label="Increase quantity">+</button>
+          </div>
+
+          <button
+            type="submit"
+            name="add"
+            class="btn-primary"
+            data-atc-button
+            {% unless current_variant.available %}disabled{% endunless %}
+          >
+            {%- if current_variant.available -%}
+              Add to cart
+            {%- else -%}
+              Sold out
+            {%- endif -%}
+          </button>
+        </div>
+
+        <p class="form-feedback" role="status" aria-live="polite" data-form-feedback></p>
+      </form>
+
+      <div class="hero-buybox__meta">
+        <div><strong>Delivery:</strong> {{ settings.dispatch_days_text | default: 'TODO: Dispatches in X business days' }} · {{ settings.delivery_days_text | default: 'TODO: Delivered in X–Y days across India' }}</div>
+        <div><strong>Payments:</strong> {{ settings.payment_note | default: 'Prepaid only via Razorpay (UPI, cards, netbanking). Cash on Delivery is off.' }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main product",
+  "settings": []
+}
+{% endschema %}

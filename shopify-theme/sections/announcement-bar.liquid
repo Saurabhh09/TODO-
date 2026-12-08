@@ -1,0 +1,33 @@
+{%- assign now_date = 'now' | date: '%Y-%m-%d' -%}
+{%- assign cutoff = settings.order_cutoff_date | default: '2026-12-19' -%}
+{%- assign is_new_year = false -%}
+{%- if settings.force_new_year_mode or now_date > cutoff -%}
+  {%- assign is_new_year = true -%}
+{%- endif -%}
+
+<div
+  class="announcement-bar"
+  role="region"
+  aria-label="Order cutoff notice"
+  data-announcement-bar
+>
+  <p class="announcement-bar__text" data-cutoff-text>
+    {%- if is_new_year -%}
+      {{ settings.new_year_announcement | default: 'New Year 2027 gifting open · Dispatch resumes on TODO date' }}
+    {%- else -%}
+      {{ settings.christmas_announcement | default: 'Christmas orders: order by TODO date for pre-Christmas dispatch · Prepaid UPI & cards' }}
+    {%- endif -%}
+  </p>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Copy and cutoff dates are controlled in Theme settings > Christmas Cutoff & New Year Switch."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,6 @@
+{
+  "name": "Paperfold India Shopify Theme",
+  "description": "Mobile-first Shopify Online Store 2.0 theme for 3D pop-up Christmas & New Year cards in India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

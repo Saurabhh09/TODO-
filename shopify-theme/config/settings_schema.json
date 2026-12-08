@@ -1,0 +1,240 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Paperfold India OS 2.0",
+    "theme_version": "1.0.0",
+    "theme_author": "Custom Shopify OS 2.0 Theme",
+    "theme_documentation_url": "https://help.shopify.com/en/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Store & Merchant Identity",
+    "settings": [
+      {
+        "type": "text",
+        "id": "store_name",
+        "label": "Store name",
+        "default": "TODO: Store name"
+      },
+      {
+        "type": "text",
+        "id": "legal_business_name",
+        "label": "Legal business name (for Razorpay & policies)",
+        "default": "TODO: Legal business name"
+      },
+      {
+        "type": "textarea",
+        "id": "business_address",
+        "label": "Registered business address (for Razorpay & policies)",
+        "default": "TODO: Registered street address, City, State, PIN Code, India"
+      },
+      {
+        "type": "text",
+        "id": "support_email",
+        "label": "Support email",
+        "default": "TODO: support@yourdomain.in"
+      },
+      {
+        "type": "text",
+        "id": "support_phone",
+        "label": "Support phone number",
+        "default": "TODO: +91 XXXXXXXXXX"
+      },
+      {
+        "type": "text",
+        "id": "support_whatsapp",
+        "label": "WhatsApp number or wa.me link",
+        "default": "TODO: https://wa.me/91XXXXXXXXXX"
+      },
+      {
+        "type": "text",
+        "id": "tracking_portal_url",
+        "label": "Courier / Shiprocket tracking URL (optional)",
+        "default": "TODO: Courier tracking portal URL"
+      }
+    ]
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_snow",
+        "label": "Canvas background (Snow white)",
+        "default": "#F6FAFB"
+      },
+      {
+        "type": "color",
+        "id": "color_pine",
+        "label": "Primary structural colour (Pine)",
+        "default": "#17463A"
+      },
+      {
+        "type": "color",
+        "id": "color_cranberry",
+        "label": "Primary button colour (Cranberry)",
+        "default": "#B3203A"
+      },
+      {
+        "type": "color",
+        "id": "color_brass",
+        "label": "Small accent rule colour (Brass)",
+        "default": "#C79A2E"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Body text colour (Ink)",
+        "default": "#14201C"
+      }
+    ]
+  },
+  {
+    "name": "Christmas Cutoff & New Year Switch",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "When the order-by date passes (in IST), or when the manual toggle below is ticked, the announcement bar and buy box automatically switch from Christmas 2026 copy to New Year copy."
+      },
+      {
+        "type": "text",
+        "id": "order_cutoff_date",
+        "label": "Christmas order-by date (YYYY-MM-DD)",
+        "default": "2026-12-19",
+        "info": "Example: 2026-12-19. Update this with your real dispatch cutoff."
+      },
+      {
+        "type": "text",
+        "id": "order_cutoff_display",
+        "label": "Order-by date display text",
+        "default": "TODO: Order-by date (e.g. 19 Dec)"
+      },
+      {
+        "type": "checkbox",
+        "id": "force_new_year_mode",
+        "label": "Switch store copy to New Year mode now",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "christmas_announcement",
+        "label": "Announcement bar (Christmas mode)",
+        "default": "Christmas orders: order by TODO date for pre-Christmas dispatch · Prepaid India shipping"
+      },
+      {
+        "type": "text",
+        "id": "new_year_announcement",
+        "label": "Announcement bar (New Year mode)",
+        "default": "New Year 2027 gifting open · Dispatch resumes on TODO date"
+      },
+      {
+        "type": "text",
+        "id": "christmas_buybox_cutoff",
+        "label": "Buy box cutoff line (Christmas mode)",
+        "default": "Order by TODO date for Christmas delivery"
+      },
+      {
+        "type": "text",
+        "id": "new_year_buybox_cutoff",
+        "label": "Buy box cutoff line (New Year mode)",
+        "default": "New Year gifting: dispatches in TODO business days"
+      }
+    ]
+  },
+  {
+    "name": "Hero Product & Add-ons",
+    "settings": [
+      {
+        "type": "product",
+        "id": "hero_product",
+        "label": "Hero product (3D pop-up cards pack)"
+      },
+      {
+        "type": "text",
+        "id": "hero_price_todo",
+        "label": "Fallback price note if product has no price set",
+        "default": "TODO: ₹ Selling price"
+      },
+      {
+        "type": "text",
+        "id": "hero_pack_count",
+        "label": "Pack size",
+        "default": "Pack of 4"
+      },
+      {
+        "type": "text",
+        "id": "hero_designs_info",
+        "label": "Designs included",
+        "default": "Red & white 3D pop-up envelope styles (TODO: confirm final 4-card mix)"
+      },
+      {
+        "type": "text",
+        "id": "hero_dimensions",
+        "label": "Card size (folded & open)",
+        "default": "TODO: Folded & open dimensions (cm)"
+      },
+      {
+        "type": "text",
+        "id": "hero_material",
+        "label": "Paper & envelope details",
+        "default": "TODO: Paper GSM, cardstock & envelope details"
+      },
+      {
+        "type": "text",
+        "id": "hero_weight",
+        "label": "Pack weight",
+        "default": "TODO: Weight in grams"
+      },
+      {
+        "type": "product",
+        "id": "side_product_1",
+        "label": "Side add-on product 1"
+      },
+      {
+        "type": "product",
+        "id": "side_product_2",
+        "label": "Side add-on product 2"
+      },
+      {
+        "type": "product",
+        "id": "side_product_3",
+        "label": "Side add-on product 3"
+      }
+    ]
+  },
+  {
+    "name": "Shipping, Delivery, Payments & Returns",
+    "settings": [
+      {
+        "type": "text",
+        "id": "shipping_charge_text",
+        "label": "Shipping charge across India",
+        "default": "TODO: Shipping charge (e.g. ₹49 flat or Free above ₹___)"
+      },
+      {
+        "type": "text",
+        "id": "dispatch_days_text",
+        "label": "Dispatch time",
+        "default": "TODO: Dispatches in X business days"
+      },
+      {
+        "type": "text",
+        "id": "delivery_days_text",
+        "label": "Delivery estimate (India)",
+        "default": "TODO: Delivered in X–Y days across India"
+      },
+      {
+        "type": "text",
+        "id": "payment_note",
+        "label": "Checkout & Razorpay payment note",
+        "default": "Prepaid only via Razorpay (UPI, cards, netbanking). Cash on Delivery is off."
+      },
+      {
+        "type": "textarea",
+        "id": "return_damage_terms",
+        "label": "Return & transit-damage policy",
+        "default": "TODO: Specify damaged-in-transit replacement window (e.g. photo within 48h of delivery) and whether opened packs can be returned."
+      }
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "unit_price_separator": "per"
+    }
+  },
+  "sections": {
+    "header": {
+      "cart": "Cart",
+      "track_order": "Track order"
+    },
+    "cart": {
+      "title": "Your cart",
+      "empty": "Your cart is currently empty.",
+      "continue_shopping": "Back to cards",
+      "subtotal": "Subtotal",
+      "shipping_at_checkout": "Shipping calculated at checkout · Prepaid via Razorpay (UPI, cards, netbanking)",
+      "checkout": "Proceed to checkout",
+      "remove": "Remove",
+      "quantity": "Quantity",
+      "decrease_quantity": "Decrease quantity for {{ title }}",
+      "increase_quantity": "Increase quantity for {{ title }}",
+      "error": "Could not update cart. Please try again."
+    },
+    "product": {
+      "add_to_cart": "Add to cart",
+      "adding": "Adding...",
+      "added": "Added to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "quick_add": "Quick add"
+    }
+  }
+}

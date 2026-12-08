@@ -1,0 +1,221 @@
+{%- assign hero_product = settings.hero_product -%}
+{%- if hero_product == blank and product != blank -%}
+  {%- assign hero_product = product -%}
+{%- endif -%}
+
+{%- assign current_variant = hero_product.selected_or_first_available_variant -%}
+{%- assign now_date = 'now' | date: '%Y-%m-%d' -%}
+{%- assign cutoff = settings.order_cutoff_date | default: '2026-12-19' -%}
+{%- assign is_new_year = false -%}
+{%- if settings.force_new_year_mode or now_date > cutoff -%}
+  {%- assign is_new_year = true -%}
+{%- endif -%}
+
+<section class="hero-product hero-product--winter" id="hero-buy-section" data-section-id="{{ section.id }}">
+  <div class="container hero-product__grid">
+    <div class="hero-media">
+      <div class="hero-media__stage paper-sheet--layered hero-media__stage--winter" data-gallery-stage>
+        <svg class="winter-corner winter-corner--tl" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M2 14V2h12M6 10l4-4M2 6h4M6 2v4" stroke="#C79A2E" stroke-width="1.35"/>
+        </svg>
+        <svg class="winter-corner winter-corner--br" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M22 10v12H10M18 14l-4 4M22 18h-4M18 22v-4" stroke="#C79A2E" stroke-width="1.35"/>
+        </svg>
+
+        {%- if hero_product.featured_media != blank -%}
+          <img
+            src="{{ hero_product.featured_media | image_url: width: 960 }}"
+            srcset="{{ hero_product.featured_media | image_url: width: 480 }} 480w, {{ hero_product.featured_media | image_url: width: 720 }} 720w, {{ hero_product.featured_media | image_url: width: 960 }} 960w"
+            sizes="(min-width: 768px) 50vw, 100vw"
+            width="960"
+            height="960"
+            alt="{{ hero_product.featured_media.alt | default: hero_product.title | escape }}"
+            class="hero-media__img hero-media__img--contain"
+            fetchpriority="high"
+            loading="eager"
+          >
+        {%- else -%}
+          <img
+            src="{{ 'hero-card-1.webp' | asset_url }}"
+            width="680"
+            height="680"
+            alt="3D pop-up Christmas greeting card red and white envelope designs open on a festive table"
+            class="hero-media__img hero-media__img--contain"
+            fetchpriority="high"
+            loading="eager"
+          >
+        {%- endif -%}
+      </div>
+
+      {%- if hero_product.media.size > 1 -%}
+        <div class="hero-media__thumbs" role="list" aria-label="Product gallery thumbnails">
+          {%- for media in hero_product.media limit: 5 -%}
+            <button
+              type="button"
+              class="hero-media__thumb"
+              data-gallery-thumb
+              data-src="{{ media | image_url: width: 960 }}"
+              data-alt="{{ media.alt | default: hero_product.title | escape }}"
+              {% if forloop.first %}aria-current="true"{% endif %}
+              aria-label="View image {{ forloop.index }}"
+            >
+              <img
+                src="{{ media | image_url: width: 160 }}"
+                width="120"
+                height="120"
+                alt=""
+                loading="lazy"
+              >
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- elsif hero_product.featured_media == blank -%}
+        <div class="hero-media__thumbs" role="group" aria-label="Product views">
+          <button
+            type="button"
+            class="hero-media__thumb"
+            data-gallery-thumb
+            data-src="{{ 'hero-card-1.webp' | asset_url }}"
+            data-alt="3D pop-up Christmas greeting card red and white envelope designs open on a festive table"
+            aria-current="true"
+            aria-label="View red and white pop-up card designs"
+          >
+            <img src="{{ 'hero-card-1.webp' | asset_url }}" width="120" height="120" alt="" loading="lazy">
+          </button>
+          <button
+            type="button"
+            class="hero-media__thumb"
+            data-gallery-thumb
+            data-src="{{ 'hero-card-2.webp' | asset_url }}"
+            data-alt="3D pop-up Christmas tree and Santa Express train card standing open"
+            aria-current="false"
+            aria-label="View standing Christmas tree pop-up card"
+          >
+            <img src="{{ 'hero-card-2.webp' | asset_url }}" width="120" height="120" alt="" loading="lazy">
+          </button>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="hero-buybox paper-sheet hero-buybox--winter">
+      <h1 class="hero-buybox__title">
+        {{ hero_product.title | default: '3D pop-up Christmas cards (Pack of 4)' }}
+      </h1>
+
+      <div class="hero-buybox__price-row">
+        {% render 'price', product: hero_product %}
+        <span class="price-tax-note">Incl. taxes · {{ settings.shipping_charge_text | default: 'TODO: Shipping charge' }}</span>
+      </div>
+
+      <div class="hero-buybox__cutoff" data-buybox-cutoff>
+        {%- if is_new_year -%}
+          {{ settings.new_year_buybox_cutoff | default: 'New Year gifting: dispatches in TODO business days' }}
+        {%- else -%}
+          {{ settings.christmas_buybox_cutoff | default: 'Order by TODO date for Christmas delivery' }}
+        {%- endif -%}
+      </div>
+
+      <form
+        method="post"
+        action="{{ routes.cart_add_url | default: '/cart/add' }}"
+        class="product-form"
+        data-product-form
+        data-primary-atc-form
+      >
+        <input
+          type="hidden"
+          name="id"
+          value="{{ current_variant.id | default: '1001' }}"
+          data-variant-id-input
+        >
+
+        {%- if hero_product.variants.size > 1 -%}
+          <fieldset class="variant-group">
+            <legend class="variant-group__legend">{{ section.settings.variant_label | default: 'Pack option' }}</legend>
+            <div class="variant-options">
+              {%- for variant in hero_product.variants -%}
+                <div class="variant-option">
+                  <input
+                    type="radio"
+                    id="hero-variant-{{ variant.id }}"
+                    name="variant_selector"
+                    value="{{ variant.id }}"
+                    data-variant-price="{{ variant.price | money_without_trailing_zeros }}"
+                    data-variant-available="{{ variant.available }}"
+                    {% if variant.id == current_variant.id %}checked{% endif %}
+                    {% unless variant.available %}disabled{% endunless %}
+                  >
+                  <label for="hero-variant-{{ variant.id }}">
+                    {{ variant.title }}
+                    {%- unless variant.available %} ({{ 'sections.product.sold_out' | t | default: 'Sold out' }}){% endunless -%}
+                  </label>
+                </div>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- else -%}
+          <p class="variant-group__legend" style="margin-bottom: 12px;">
+            Option: <strong>{{ settings.hero_pack_count | default: 'Pack of 4' }}</strong>
+          </p>
+        {%- endif -%}
+
+        <div class="buy-actions">
+          <div class="qty-stepper" data-quantity-stepper>
+            <button type="button" class="qty-stepper__btn" data-qty-minus aria-label="Decrease quantity">−</button>
+            <input
+              type="number"
+              name="quantity"
+              value="1"
+              min="1"
+              max="20"
+              aria-label="{{ 'sections.product.quantity' | t | default: 'Quantity' }}"
+              class="qty-stepper__input tabular-nums"
+              data-qty-input
+            >
+            <button type="button" class="qty-stepper__btn" data-qty-plus aria-label="Increase quantity">+</button>
+          </div>
+
+          <button
+            type="submit"
+            name="add"
+            class="btn-primary"
+            data-atc-button
+            {% if hero_product != blank and current_variant.available == false %}disabled{% endif %}
+          >
+            {%- if hero_product != blank and current_variant.available == false -%}
+              {{ 'sections.product.sold_out' | t | default: 'Sold out' }}
+            {%- else -%}
+              {{ 'sections.product.add_to_cart' | t | default: 'Add to cart' }}
+            {%- endif -%}
+          </button>
+        </div>
+
+        <p class="form-feedback" role="status" aria-live="polite" data-form-feedback></p>
+      </form>
+
+      <div class="hero-buybox__meta">
+        <div><strong>Delivery:</strong> {{ settings.dispatch_days_text | default: 'TODO: Dispatches in X business days' }} · {{ settings.delivery_days_text | default: 'TODO: Delivered in X–Y days across India' }}</div>
+        <div><strong>Payments:</strong> {{ settings.payment_note | default: 'Prepaid only via Razorpay (UPI, cards, netbanking). Cash on Delivery is off.' }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero product buy box",
+  "settings": [
+    {
+      "type": "text",
+      "id": "variant_label",
+      "label": "Variant selector label",
+      "default": "Pack option"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero product buy box"
+    }
+  ]
+}
+{% endschema %}

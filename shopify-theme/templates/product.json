@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {}
+    },
+    "delivery_returns": {
+      "type": "delivery-returns",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "delivery_returns"
+  ]
+}

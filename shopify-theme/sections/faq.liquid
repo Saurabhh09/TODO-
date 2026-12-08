@@ -1,0 +1,118 @@
+<section class="page-section" id="faq" data-section-id="{{ section.id }}">
+  <div class="container">
+    <h2 class="section-heading">{{ section.settings.heading | default: 'Common questions' }}</h2>
+    <p class="section-intro">
+      {{ section.settings.intro | default: 'Answers for Indian buyers ordering Secret Santa, office swap, and New Year gifts.' }}
+    </p>
+
+    <div class="faq-list">
+      {%- for block in section.blocks -%}
+        <details class="faq-item" {{ block.shopify_attributes }}>
+          <summary class="faq-item__summary">
+            <span>{{ block.settings.question }}</span>
+            <span class="faq-item__icon" aria-hidden="true">{% render 'icon', name: 'plus' %}</span>
+          </summary>
+          <div class="faq-item__body">
+            <p>{{ block.settings.answer }}</p>
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Common questions"
+    },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Intro line",
+      "default": "Straight answers on delivery, payments, tracking, and sending gifts directly."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "FAQ item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Question"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        {
+          "type": "question",
+          "settings": {
+            "question": "When will my order arrive?",
+            "answer": "TODO: Update dispatch & delivery estimate in Theme Settings. Orders placed by the cutoff date ship for pre-Christmas arrival; orders after that ship for New Year gifting."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "How do I track my parcel?",
+            "answer": "Once dispatched, you receive a tracking link by email/SMS. You can also check status anytime on our Track my order page."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Why is Cash on Delivery not available?",
+            "answer": "We accept prepaid orders only via Razorpay (UPI apps like GPay/PhonePe/Paytm, cards, and netbanking) so orders ship directly without courier COD verification delays."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "What if a card arrives bent or damaged?",
+            "answer": "TODO: Confirm exact damage replacement window in Theme Settings (e.g. share an unboxing photo via email or WhatsApp within 48 hours of delivery)."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Can I ship directly to a friend or Secret Santa match?",
+            "answer": "Yes. Enter their name, phone number, and delivery address at checkout. You can add a short gift note in the cart drawer before paying, or check TODO if printed notes are included."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Are envelopes included with all 4 cards?",
+            "answer": "TODO: Confirm whether 4 matching envelopes and message inserts are packed with every 4-card set."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Do you deliver outside India?",
+            "answer": "No, this store ships within India only."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

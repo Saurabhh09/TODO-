@@ -1,3 +1,0 @@
-{%- assign target = product.selected_or_first_available_variant -%}
-<span class="price-current tabular-nums" data-product-price>{{ target.price | money_without_trailing_zeros }}</span>
-<s class="price-tax-note tabular-nums" data-compare-price {% unless target.compare_at_price > target.price %}hidden{% endunless %}>{% if target.compare_at_price > target.price %}{{ target.compare_at_price | money_without_trailing_zeros }}{% endif %}</s>

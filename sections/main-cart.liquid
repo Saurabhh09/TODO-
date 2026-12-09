@@ -1,65 +1,49 @@
-<section class="inner-page" data-section-id="{{ section.id }}">
+<section class="inner-page">
   <div class="container inner-page__wrap">
     <h1 class="inner-page__title">{{ 'sections.cart.title' | t }}</h1>
-
-    {%- if cart.item_count == 0 -%}
-      <div class="paper-sheet" style="padding: 24px;">
-        <p style="margin-bottom: 16px;">{{ 'sections.cart.empty' | t }}</p>
-        <a href="{{ routes.root_url | default: '/' }}" class="btn-primary">{{ 'sections.cart.continue_shopping' | t }}</a>
+    {% if cart.item_count == 0 %}
+      <div class="paper-sheet cart-summary">
+        <p>{{ 'sections.cart.empty' | t }}</p>
+        <a href="{{ routes.root_url }}#shop-pens" class="btn-primary">{{ 'sections.cart.continue_shopping' | t }}</a>
       </div>
-    {%- else -%}
-      <form action="{{ routes.cart_url | default: '/cart' }}" method="post">
-        <ul class="cart-items" style="margin-bottom: 20px;">
-          {%- for item in cart.items -%}
+    {% else %}
+      {% form 'cart', cart %}
+        <ul class="cart-items">
+          {% for item in cart.items %}
             <li class="cart-item">
               <div class="cart-item__thumb">
-                {%- if item.image != blank -%}
-                  <img src="{{ item.image | image_url: width: 140 }}" width="64" height="64" alt="{{ item.title | escape }}">
-                {%- else -%}
-                  <span>Item</span>
-                {%- endif -%}
+                {% if item.image != blank %}
+                  {{ item.image | image_url: width: 128, height: 128, crop: 'center' | image_tag: width: 64, height: 64, alt: '', loading: 'lazy' }}
+                {% endif %}
               </div>
               <div>
-                <div class="cart-item__title">{{ item.product_title | escape }}</div>
-                {%- unless item.product_has_only_default_variant -%}
-                  <div class="cart-item__variant">{{ item.variant_title | escape }}</div>
-                {%- endunless -%}
-                <div class="tabular-nums">{{ item.final_line_price | money_without_trailing_zeros }}</div>
+                <a class="cart-item__title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                {% unless item.product.has_only_default_variant %}
+                  <p class="cart-item__variant">{{ item.variant.title | escape }}</p>
+                {% endunless %}
+                <p>{{ item.final_line_price | money_with_currency }}</p>
                 <div class="cart-item__controls">
-                  <label for="updates_{{ item.key }}" class="visually-hidden">Quantity</label>
-                  <input
-                    id="updates_{{ item.key }}"
-                    type="number"
-                    name="updates[]"
-                    value="{{ item.quantity }}"
-                    min="0"
-                    style="width: 68px; min-height: 40px; padding: 4px 8px; border: 1px solid var(--color-border-strong);"
-                  >
-                  <button type="submit" name="update" class="btn-secondary">Update</button>
+                  <label for="Quantity-{{ forloop.index }}">Quantity <span class="visually-hidden">for {{ item.title | escape }}</span></label>
+                  <input id="Quantity-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0">
+                  <a href="{{ item.url_to_remove }}" aria-label="Remove {{ item.title | escape }}">Remove</a>
                 </div>
               </div>
             </li>
-          {%- endfor -%}
+          {% endfor %}
         </ul>
-
-        <div class="paper-sheet" style="padding: 20px;">
-          <div class="cart-drawer__subtotal" style="margin-bottom: 8px;">
+        <div class="paper-sheet cart-summary">
+          <div class="cart-drawer__subtotal">
             <span>{{ 'sections.cart.subtotal' | t }}</span>
-            <span class="tabular-nums">{{ cart.total_price | money_without_trailing_zeros }}</span>
+            <span>{{ cart.total_price | money_with_currency }}</span>
           </div>
-          <p class="cart-drawer__note" style="margin-bottom: 16px;">{{ 'sections.cart.shipping_at_checkout' | t }}</p>
-          {% if settings.enable_gift_note %}
-            <div class="field-group">
-              <label for="MainCartNote">Gift note (optional)</label>
-              <input id="MainCartNote" name="note" type="text" maxlength="240" value="{{ cart.note | escape }}">
-            </div>
-          {% endif %}
-          <button type="submit" name="checkout" class="btn-primary" style="width: 100%;">
-            {{ 'sections.cart.checkout' | t }}
-          </button>
+          <p class="cart-drawer__note">{{ 'sections.cart.shipping_at_checkout' | t }}</p>
+          <div class="order-help__actions">
+            <button type="submit" name="update" class="btn-secondary">Update cart</button>
+            <button type="submit" name="checkout" class="btn-primary">{{ 'sections.cart.checkout' | t }}</button>
+          </div>
         </div>
-      </form>
-    {%- endif -%}
+      {% endform %}
+    {% endif %}
   </div>
 </section>
 

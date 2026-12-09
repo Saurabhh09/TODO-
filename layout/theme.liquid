@@ -1,86 +1,26 @@
 <!doctype html>
-<html class="no-js" lang="{{ request.locale.iso_code | default: 'en' }}">
+<html lang="{{ request.locale.iso_code | default: 'en' }}">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="{{ settings.color_snow | default: '#FBF5E8' }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff9ef">
+    <title>{% if request.page_type == 'index' %}Popcorn Pens | PuffPop Kids{% else %}{{ page_title | escape }} | PuffPop Kids{% endif %}</title>
     <link rel="canonical" href="{{ canonical_url }}">
-
-    {%- assign store_label = settings.store_name | default: 'TODO' -%}
-    <title>
-      {{ page_title | escape }}
-      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
-      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless page_title contains store_label %} &ndash; {{ store_label }}{% endunless -%}
-    </title>
-
-    <meta property="og:site_name" content="{{ store_label | escape }}">
-    <meta property="og:title" content="{{ page_title | escape }}">
-    <meta property="og:url" content="{{ canonical_url | escape }}">
-    {% if product.featured_image %}
-      <meta property="og:image" content="{{ product.featured_image | image_url: width: 1200 | prepend: 'https:' | escape }}">
+    {% if page_description != blank %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+    {% if settings.favicon != blank %}
+      <link rel="icon" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
     {% endif %}
-    {% if page_description != blank %}
-      <meta property="og:description" content="{{ page_description | escape }}">
-      <meta name="description" content="{{ page_description | escape }}">
-    {% endif %}
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Young+Serif&display=swap"
-      rel="stylesheet"
-    >
-
-    <style>
-      :root {
-        --color-snow: {{ settings.color_snow | default: '#FBF5E8' }};
-        --color-pine: {{ settings.color_pine | default: '#17463A' }};
-        --color-cranberry: {{ settings.color_cranberry | default: '#A32139' }};
-        --color-brass: {{ settings.color_brass | default: '#C79A2E' }};
-        --color-ink: {{ settings.color_ink | default: '#14201C' }};
-        --font-display: 'Young Serif', Georgia, serif;
-        --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      }
-    </style>
-
     {{ 'theme.css' | asset_url | stylesheet_tag }}
-
-    {% if template.name == 'product' and product != blank and request.local_theme_preview != true %}
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    {% if request.page_type == 'product' %}
       <script type="application/ld+json">{{ product | structured_data }}</script>
     {% endif %}
-
     {{ content_for_header }}
-
-    <script>
-      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
-      window.shopUrl = '{{ request.origin }}';
-      window.routes = {
-        cart_url: '{{ routes.cart_url | default: "/cart" }}',
-        cart_add_url: '{{ routes.cart_add_url | default: "/cart/add" }}',
-        cart_change_url: '{{ routes.cart_change_url | default: "/cart/change" }}',
-        cart_update_url: '{{ routes.cart_update_url | default: "/cart/update" }}'
-      };
-    </script>
-    <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
   </head>
-
-  <body class="paper-canvas">
-    <a class="skip-to-content-link visually-hidden" href="#MainContent">
-      {{ 'general.accessibility.skip_to_content' | t }}
-    </a>
-
-    {% if request.local_theme_preview %}<p class="preview-notice">Local preview &middot; Sample products and prices</p>{% endif %}
-    {% section 'announcement-bar' %}
+  <body>
+    <a class="skip-link" href="#MainContent">Skip to content</a>
     {% section 'header' %}
-
-    <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
-      {{ content_for_layout }}
-    </main>
-
+    <main id="MainContent" tabindex="-1">{{ content_for_layout }}</main>
     {% section 'footer' %}
-    {% section 'sticky-atc' %}
-    {% section 'cart-drawer' %}
   </body>
 </html>

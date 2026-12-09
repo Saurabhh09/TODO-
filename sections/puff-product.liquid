@@ -1,0 +1,127 @@
+{% liquid
+  assign featured = settings.featured_product
+  if request.page_type == 'product'
+    if featured.id == product.id
+      assign featured = product
+    else
+      assign featured = nil
+    endif
+  endif
+  assign picked_variant = featured.selected_or_first_available_variant
+  if picked_variant.available == false or picked_variant.requires_selling_plan
+    assign one_time_variants = featured.variants | where: 'available', true | where: 'requires_selling_plan', false
+    assign picked_variant = one_time_variants.first | default: picked_variant
+  endif
+  assign may_buy = false
+  if featured != blank and featured.available and picked_variant.available and picked_variant.requires_selling_plan == false and featured.requires_selling_plan == false
+    assign may_buy = true
+  endif
+  assign form_id = 'PenForm-' | append: section.id
+  assign media_images = featured.media | where: 'media_type', 'image'
+  assign active_media = picked_variant.featured_media | default: media_images.first
+  unless active_media.media_type == 'image'
+    assign active_media = media_images.first
+  endunless
+%}
+<section id="shop-pens" class="hero container" data-puff-product>
+  <div class="hero-copy">
+    <p class="product-kicker">{{ featured.title | default: 'Popcorn Pens' | escape }}</p>
+    <h1>{{ section.settings.heading | escape }}</h1>
+    <p class="hero-intro">{{ section.settings.intro | escape }}</p>
+  </div>
+  <div class="hero-gallery">
+    {% render 'puff-gallery', media_images: media_images, active_media: active_media, blocks: section.blocks, gallery_id: section.id %}
+  </div>
+  <div class="hero-buy" id="purchase-panel">
+    {% if featured != blank %}
+      <p class="price" data-price aria-live="polite">{{ picked_variant.price | default: featured.price | money_with_currency }}</p>
+    {% endif %}
+    {% if may_buy %}
+      {% form 'product', featured, id: form_id, class: 'purchase-form', return_to: routes.cart_url %}
+        {{ form.errors | default_errors }}
+        {% if featured.has_only_default_variant %}
+          <input type="hidden" name="id" value="{{ picked_variant.id }}">
+        {% else %}
+          <label for="PenVariant-{{ section.id }}">Choose your pack</label>
+          <select id="PenVariant-{{ section.id }}" name="id" data-variant>
+            {% for variant in featured.variants %}
+              <option value="{{ variant.id }}"
+                data-price="{{ variant.price | money_with_currency | escape }}"
+                data-media="{{ variant.featured_media.id }}"
+                {% if variant.id == picked_variant.id %}selected{% endif %}
+                {% if variant.available == false or variant.requires_selling_plan %}disabled{% endif %}>
+                {{ variant.title | escape }} · {{ variant.price | money_with_currency }}{% if variant.available == false or variant.requires_selling_plan %} · Unavailable{% endif %}
+              </option>
+            {% endfor %}
+          </select>
+        {% endif %}
+        <button type="submit" name="add" class="button-primary" data-main-buy>Add to cart</button>
+      {% endform %}
+      {% if section.settings.sticky %}
+        <div class="sticky-buy" data-sticky-buy>
+          <span data-sticky-price>{{ picked_variant.price | money_with_currency }}</span>
+          <button class="button-primary" type="submit" name="add" form="{{ form_id }}">Add to cart</button>
+        </div>
+      {% endif %}
+    {% else %}
+      <button class="button-primary" type="button" disabled>
+        {% if featured != blank and featured.available == false %}Sold out{% else %}Unavailable to purchase{% endif %}
+      </button>
+      {% if settings.featured_product == blank and request.design_mode %}
+        <p class="editor-note">Select Popcorn Pens in Theme settings → Product and branding to enable purchasing.</p>
+      {% endif %}
+    {% endif %}
+    <p class="heat-note"><span aria-hidden="true">✷</span> <strong>Grown-ups handle the heat.</strong> Follow the instructions provided with the pens.</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Popcorn Pens",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Headline",
+      "default": "Little drawings. Big puff."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Draw with Popcorn Pens and watch flat colours turn into raised, textured art when a grown-up applies heat."
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "Show mobile purchase bar",
+      "default": true
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    { "name": "Popcorn Pens" }
+  ],
+  "blocks": [
+    {
+      "type": "reference",
+      "name": "Reference image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Image caption",
+          "default": "Reference image · Final product may differ",
+          "info": "Label AI-generated mockups and supplier reference photos here."
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

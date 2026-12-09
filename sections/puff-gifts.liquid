@@ -1,0 +1,102 @@
+<section class="container content-section gift-section">
+  <h2>{{ section.settings.heading | escape }}</h2>
+  <div class="gift-grid">
+    {% for block in section.blocks %}
+      <article class="gift-card gift-{{ block.type }}" {{ block.shopify_attributes }}>
+        <span aria-hidden="true">{% case block.type %}{% when 'christmas' %}✷{% when 'birthday' %}✹{% else %}✿{% endcase %}</span>
+        <h3>{{ block.settings.title | escape }}</h3>
+        <p>{{ block.settings.description | escape }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Gifting ideas",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A little gift with a big reveal"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "christmas",
+      "name": "Christmas surprises",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Christmas surprises"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "A creative gift for the little artist on your list."
+        }
+      ]
+    },
+    {
+      "type": "birthday",
+      "name": "Birthday gifts",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Birthday gifts"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Give them something they can make their own."
+        }
+      ]
+    },
+    {
+      "type": "weekend",
+      "name": "Weekend crafts",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Weekend crafts"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Make cards, doodles and rainy-day art together."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gifting ideas",
+      "blocks": [
+        {
+          "type": "christmas"
+        },
+        {
+          "type": "birthday"
+        },
+        {
+          "type": "weekend"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

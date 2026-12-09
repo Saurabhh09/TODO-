@@ -10,7 +10,11 @@
         {%- if settings.tracking_portal_url != blank -%}
           <a class="btn-secondary" href="{{ settings.tracking_portal_url | escape }}">Open courier tracking</a>
         {%- endif -%}
-        <a class="btn-secondary" href="{{ routes.root_url }}{% unless routes.root_url == '/' %}/{% endunless %}pages/contact">Get order help</a>
+        {% if pages.contact != blank %}
+          <a class="btn-secondary" href="{{ pages.contact.url }}">Get order help</a>
+        {% elsif settings.support_email != blank %}
+          <a class="btn-secondary" href="mailto:{{ settings.support_email | escape }}">Email customer support</a>
+        {% endif %}
       </div>
     </div>
   </div>

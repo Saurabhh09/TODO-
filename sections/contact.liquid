@@ -4,11 +4,7 @@
     <div class="paper-sheet contact-card">
       {% if page.content != blank %}<div class="rte">{{ page.content }}</div>{% endif %}
       {% if settings.support_email != blank %}<p><a href="mailto:{{ settings.support_email | escape }}">{{ settings.support_email | escape }}</a></p>{% endif %}
-      {% if request.local_theme_preview %}
-        <p>The Shopify contact form is available in the uploaded theme.</p>
-      {% else %}
-        {% render 'contact-form' %}
-      {% endif %}
+      {% render 'contact-form' %}
     </div>
   </div>
 </section>

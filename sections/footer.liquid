@@ -1,51 +1,28 @@
-{% assign page_base = routes.root_url %}
-{% unless page_base == '/' %}{% assign page_base = page_base | append: '/' %}{% endunless %}
-<footer class="site-footer" data-section-id="{{ section.id }}">
-  <div class="container">
-    <div class="site-footer__grid">
-      <div>
-        <h2 class="site-footer__heading">{{ settings.store_name | default: 'TODO' | escape }}</h2>
-        <p>3D pop-up cards for festive gifting.</p>
-      </div>
-      <div>
-        <h2 class="site-footer__heading">Help</h2>
-        <ul class="site-footer__list">
-          <li><a href="{{ page_base }}pages/contact">Contact</a></li>
-          <li><a href="{{ page_base }}pages/track-order">Track your order</a></li>
-          {%- if settings.support_email != blank -%}
-            <li><a href="mailto:{{ settings.support_email | escape }}">{{ settings.support_email | escape }}</a></li>
-          {%- endif -%}
-          {%- if settings.support_phone != blank -%}
-            <li><a href="tel:{{ settings.support_phone | remove: ' ' | escape }}">{{ settings.support_phone | escape }}</a></li>
-          {%- endif -%}
-          {%- if settings.support_whatsapp != blank -%}
-            <li><a href="{{ settings.support_whatsapp | escape }}">WhatsApp support</a></li>
-          {%- endif -%}
-        </ul>
-      </div>
-      {%- if shop.policies.size > 0 -%}
-        <div>
-          <h2 class="site-footer__heading">Policies</h2>
-          <ul class="site-footer__list">
-            {%- for policy in shop.policies -%}
-              {%- if policy != blank -%}<li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>{%- endif -%}
-            {%- endfor -%}
-          </ul>
-        </div>
-      {%- endif -%}
-    </div>
-    {%- if settings.legal_business_name != blank or settings.business_address != blank -%}
-      <div class="site-footer__legal">
-        {% if settings.legal_business_name != blank %}<span>{{ settings.legal_business_name | escape }}</span>{% endif %}
-        {% if settings.business_address != blank %}<span>{{ settings.business_address | escape }}</span>{% endif %}
-      </div>
-    {%- endif -%}
+<footer class="site-footer">
+  <div class="container footer-inner">
+    {% render 'brand' %}
+    <nav aria-label="Footer">
+      <a href="{{ routes.root_url }}#faq">FAQs</a>
+      {% for link in section.settings.menu.links %}
+        <a href="{{ link.url }}">{{ link.title | escape }}</a>
+      {% endfor %}
+      {% if shop.shipping_policy.body != blank %}<a href="{{ shop.shipping_policy.url }}">Shipping policy</a>{% endif %}
+      {% if shop.refund_policy.body != blank %}<a href="{{ shop.refund_policy.url }}">Return policy</a>{% endif %}
+      {% if shop.privacy_policy.body != blank %}<a href="{{ shop.privacy_policy.url }}">Privacy policy</a>{% endif %}
+    </nav>
+    <small>&copy; {{ 'now' | date: '%Y' }} PuffPop Kids</small>
   </div>
 </footer>
 
 {% schema %}
 {
   "name": "Footer",
-  "settings": []
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Support links"
+    }
+  ]
 }
 {% endschema %}

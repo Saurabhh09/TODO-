@@ -1,0 +1,129 @@
+<section class="demo-band" id="how-it-works">
+  <div class="container content-section">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    <ol class="demo-grid">
+      {% for block in section.blocks %}
+        <li class="demo-card demo-{{ block.type }}" {{ block.shopify_attributes }}>
+          {% if block.settings.image != blank %}
+            <div class="demo-art">
+              {{ block.settings.image | image_url: width: 760 | image_tag: widths: '300, 520, 760', sizes: '(min-width: 740px) 30vw, 100vw', loading: 'lazy' }}
+            </div>
+          {% else %}
+            <div class="demo-art" aria-hidden="true">
+              <span class="stage-icon stage-{{ block.type }}"></span>
+            </div>
+          {% endif %}
+          <div class="demo-card-copy">
+            <h3>{{ block.settings.title | escape }}</h3>
+            <p>{{ block.settings.description | escape }}</p>
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Draw, heat and puff",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "From doodle to 3D"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "draw",
+      "name": "Draw",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Draw"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Make a doodle with Popcorn Pens."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Step image"
+        }
+      ]
+    },
+    {
+      "type": "heat",
+      "name": "Adult applies heat",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Adult applies heat"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "A grown-up follows the heating instructions supplied with the pens."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Step image"
+        }
+      ]
+    },
+    {
+      "type": "puff",
+      "name": "Puff",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Puff"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Watch the lines rise into a textured finish."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Step image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Draw, heat and puff",
+      "blocks": [
+        {
+          "type": "draw"
+        },
+        {
+          "type": "heat"
+        },
+        {
+          "type": "puff"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

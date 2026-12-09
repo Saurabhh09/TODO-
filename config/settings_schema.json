@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "name": "Product and branding",
+    "settings": [
+      {
+        "type": "product",
+        "id": "featured_product",
+        "label": "Popcorn Pens product"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Horizontal logo"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Circular badge / favicon"
+      },
+      {
+        "type": "text",
+        "id": "support_email",
+        "label": "Customer support email"
+      },
+      {
+        "type": "url",
+        "id": "tracking_portal_url",
+        "label": "Courier tracking link"
+      }
+    ]
+  }
+]

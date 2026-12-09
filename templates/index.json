@@ -1,115 +1,78 @@
 {
   "sections": {
-    "hero_product": {
-      "type": "hero-product",
-      "settings": {
-        "variant_label": "Pack option"
-      }
+    "puff_product": {
+      "type": "puff-product",
+      "settings": {}
     },
-    "card_opening": {
-      "type": "card-opening",
-      "settings": {
-        "heading": "How the card opens"
-      }
-    },
-    "pack_contents": {
-      "type": "pack-contents",
-      "settings": {
-        "heading": "What's in the pack"
-      }
-    },
-    "gifting_uses": {
-      "type": "gifting-uses",
-      "settings": {
-        "heading": "Three ways people gift this pack"
-      }
-    },
-    "delivery_returns": {
-      "type": "delivery-returns",
-      "settings": {
-        "heading": "Delivery and returns"
-      }
-    },
-    "faq": {
-      "type": "faq",
+    "puff_demo": {
+      "type": "puff-demo",
+      "settings": {},
       "blocks": {
-        "q1": {
-          "type": "question",
-          "settings": {
-            "question": "When will my order arrive?",
-            "answer": "Delivery options depend on the shipping address. Check the delivery section and the estimate shown at checkout."
-          }
+        "draw": {
+          "type": "draw",
+          "settings": {}
         },
-        "q2": {
-          "type": "question",
-          "settings": {
-            "question": "How do I track my parcel?",
-            "answer": "Open the order status link in your confirmation email. Once the parcel ships, check the tracking link in the shipping confirmation."
-          }
+        "heat": {
+          "type": "heat",
+          "settings": {}
         },
-        "q3": {
-          "type": "question",
-          "settings": {
-            "question": "How can I pay?",
-            "answer": "Available payment methods are shown at checkout."
-          }
-        },
-        "q4": {
-          "type": "question",
-          "settings": {
-            "question": "What if a card arrives bent or damaged?",
-            "answer": "Contact us with your order number and photos of the package and cards so we can help."
-          }
-        },
-        "q5": {
-          "type": "question",
-          "settings": {
-            "question": "Can I ship directly to a friend or Secret Santa match?",
-            "answer": "Yes. Enter the recipient’s name, phone number and delivery address at checkout."
-          }
-        },
-        "q6": {
-          "type": "question",
-          "settings": {
-            "question": "Are envelopes included with all 4 cards?",
-            "answer": "Check the product details for the contents of your chosen pack."
-          }
-        },
-        "q7": {
-          "type": "question",
-          "settings": {
-            "question": "Do you deliver outside India?",
-            "answer": "No, this store ships within India only."
-          }
+        "puff": {
+          "type": "puff",
+          "settings": {}
         }
       },
       "block_order": [
-        "q1",
-        "q2",
-        "q3",
-        "q4",
-        "q5",
-        "q6",
-        "q7"
-      ],
-      "settings": {
-        "heading": "Common questions"
-      }
+        "draw",
+        "heat",
+        "puff"
+      ]
     },
-    "addon_products": {
-      "type": "addon-products",
-      "settings": {
-        "heading": "Add to your order"
-      }
+    "puff_contents": {
+      "type": "puff-contents",
+      "settings": {}
+    },
+    "puff_gifts": {
+      "type": "puff-gifts",
+      "settings": {},
+      "blocks": {
+        "christmas": {
+          "type": "christmas",
+          "settings": {}
+        },
+        "birthday": {
+          "type": "birthday",
+          "settings": {}
+        },
+        "weekend": {
+          "type": "weekend",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "christmas",
+        "birthday",
+        "weekend"
+      ]
+    },
+    "puff_faq": {
+      "type": "puff-faq",
+      "settings": {},
+      "blocks": {
+        "question": {
+          "type": "question",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "question"
+      ]
     }
   },
   "order": [
-    "hero_product",
-    "card_opening",
-    "pack_contents",
-    "gifting_uses",
-    "delivery_returns",
-    "faq",
-    "addon_products"
+    "puff_product",
+    "puff_demo",
+    "puff_contents",
+    "puff_gifts",
+    "puff_faq"
   ]
 }

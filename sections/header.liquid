@@ -1,46 +1,28 @@
-{%- assign store_label = settings.store_name | default: 'TODO' -%}
-{% assign page_base = routes.root_url %}
-{% unless page_base == '/' %}{% assign page_base = page_base | append: '/' %}{% endunless %}
-{% assign shop_link = routes.root_url | append: '#hero-buy-section' %}
-{% if settings.hero_product != blank %}{% assign shop_link = settings.hero_product.url %}{% endif %}
+{% if section.settings.announcement != blank %}
+  <div class="announcement">{{ section.settings.announcement | escape }}</div>
+{% endif %}
 <header class="site-header">
-  <div class="container site-header__inner">
-    <a href="{{ routes.root_url | default: '/' }}" class="site-header__brand">
-      {{ store_label | escape }}
-    </a>
-
-    <nav class="site-header__nav" aria-label="Primary">
-      {% if section.settings.menu != blank %}
-        {% for link in section.settings.menu.links %}
-          <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
-        {% endfor %}
-      {% else %}
-        <a href="{{ shop_link }}">Shop</a>
-        <a href="{{ page_base }}pages/track-order">{{ 'sections.header.track_order' | t }}</a>
-        <a href="{{ page_base }}pages/contact">Help</a>
-      {% endif %}
+  <div class="container header-inner">
+    {% render 'brand' %}
+    <nav aria-label="Main menu">
+      <a href="{{ routes.root_url }}#shop-pens">Shop the pens</a>
+      <a href="{{ routes.root_url }}#how-it-works">How it works</a>
+      <a href="{{ routes.root_url }}#faq">FAQ</a>
     </nav>
-
-    <div class="site-header__actions">
-      <a href="{{ page_base }}pages/track-order" class="site-header__track-mobile">{{ 'sections.header.track_order' | t }}</a>
-      <a
-        href="{{ routes.cart_url }}"
-        class="cart-trigger"
-        data-cart-drawer-open
-        aria-controls="CartDrawer"
-        aria-expanded="false"
-      >
-        {% render 'icon', name: 'cart' %}
-        <span>{{ 'sections.header.cart' | t }}</span>
-        <span class="cart-trigger__count tabular-nums" data-cart-count>{{ cart.item_count | default: 0 }}</span>
-      </a>
-    </div>
+    <a class="cart-link" href="{{ routes.cart_url }}">Cart <span>{{ cart.item_count }}</span></a>
   </div>
 </header>
 
 {% schema %}
 {
   "name": "Header",
-  "settings": [{ "type": "link_list", "id": "menu", "label": "Main menu" }]
+  "settings": [
+    {
+      "type": "text",
+      "id": "announcement",
+      "label": "Announcement text",
+      "default": "Christmas craft gifts for little artists"
+    }
+  ]
 }
 {% endschema %}

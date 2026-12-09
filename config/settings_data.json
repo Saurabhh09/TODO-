@@ -1,27 +1,8 @@
 {
   "current": {
-    "color_snow": "#FBF5E8",
-    "color_pine": "#17463A",
-    "color_cranberry": "#A32139",
-    "color_brass": "#C79A2E",
-    "color_ink": "#14201C",
-    "force_new_year_mode": false,
-    "hero_pack_count": "Pack of 4",
     "sections": {
-      "announcement-bar": {
-        "type": "announcement-bar",
-        "settings": {}
-      },
       "header": {
         "type": "header",
-        "settings": {}
-      },
-      "cart-drawer": {
-        "type": "cart-drawer",
-        "settings": {}
-      },
-      "sticky-atc": {
-        "type": "sticky-atc",
         "settings": {}
       },
       "footer": {
@@ -29,7 +10,6 @@
         "settings": {}
       }
     },
-    "store_name": "TODO",
-    "enable_gift_note": false
+    "content_for_index": []
   }
 }

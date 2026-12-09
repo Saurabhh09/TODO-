@@ -1,16 +1,78 @@
 {
   "sections": {
-    "main": {
-      "type": "main-product",
+    "puff_product": {
+      "type": "puff-product",
       "settings": {}
     },
-    "delivery_returns": {
-      "type": "delivery-returns",
+    "puff_demo": {
+      "type": "puff-demo",
+      "settings": {},
+      "blocks": {
+        "draw": {
+          "type": "draw",
+          "settings": {}
+        },
+        "heat": {
+          "type": "heat",
+          "settings": {}
+        },
+        "puff": {
+          "type": "puff",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "draw",
+        "heat",
+        "puff"
+      ]
+    },
+    "puff_contents": {
+      "type": "puff-contents",
       "settings": {}
+    },
+    "puff_gifts": {
+      "type": "puff-gifts",
+      "settings": {},
+      "blocks": {
+        "christmas": {
+          "type": "christmas",
+          "settings": {}
+        },
+        "birthday": {
+          "type": "birthday",
+          "settings": {}
+        },
+        "weekend": {
+          "type": "weekend",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "christmas",
+        "birthday",
+        "weekend"
+      ]
+    },
+    "puff_faq": {
+      "type": "puff-faq",
+      "settings": {},
+      "blocks": {
+        "question": {
+          "type": "question",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "question"
+      ]
     }
   },
   "order": [
-    "main",
-    "delivery_returns"
+    "puff_product",
+    "puff_demo",
+    "puff_contents",
+    "puff_gifts",
+    "puff_faq"
   ]
 }

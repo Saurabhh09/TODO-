@@ -1,0 +1,58 @@
+{% liquid
+  assign featured = settings.featured_product
+  if request.page_type == 'product'
+    if featured.id == product.id
+      assign featured = product
+    else
+      assign featured = nil
+    endif
+  endif
+  assign contents = featured.metafields.custom.pack_contents.value
+%}
+<section class="container content-section">
+  <div class="pack-panel">
+    <div class="pack-mark" aria-hidden="true">✿</div>
+    <div>
+      <h2>{{ section.settings.heading | escape }}</h2>
+      {% if contents != blank %}
+        <p>{{ contents | escape | newline_to_br }}</p>
+      {% elsif featured != blank and section.settings.contents != blank %}
+        <div class="rte">{{ section.settings.contents }}</div>
+      {% else %}
+        <p>Pack contents will be listed here once confirmed.</p>
+      {% endif %}
+      {% if request.page_type == 'product' and featured.description != blank %}
+        <details class="product-details">
+          <summary>More product details</summary>
+          <div class="rte">{{ featured.description }}</div>
+        </details>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Pack contents",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What’s in the pack?"
+    },
+    {
+      "type": "richtext",
+      "id": "contents",
+      "label": "Verified pack contents",
+      "info": "Used when there is a selected product and its custom.pack_contents metafield is empty."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pack contents"
+    }
+  ]
+}
+{% endschema %}

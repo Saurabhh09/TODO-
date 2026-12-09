@@ -1,0 +1,7 @@
+<a class="brand" href="{{ routes.root_url }}" aria-label="PuffPop Kids home">
+  {% if settings.logo != blank %}
+    {{ settings.logo | image_url: width: 420 | image_tag: widths: '180, 240, 420', sizes: '190px', alt: 'PuffPop Kids' }}
+  {% else %}
+    <img src="{{ 'puffpop-logo.svg' | asset_url }}" alt="PuffPop Kids. Pop-up creativity for little artists." width="340" height="105">
+  {% endif %}
+</a>

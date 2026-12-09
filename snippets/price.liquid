@@ -1,10 +1,3 @@
 {%- assign target = product.selected_or_first_available_variant -%}
-{%- assign price = target.price -%}
-{%- if price and price > 0 -%}
-  <span class="price-current tabular-nums" data-product-price>{{ price | money_without_trailing_zeros }}</span>
-  {%- if target.compare_at_price and target.compare_at_price > price -%}
-    <s class="price-tax-note tabular-nums">{{ target.compare_at_price | money_without_trailing_zeros }}</s>
-  {%- endif -%}
-{%- else -%}
-  <span class="price-current tabular-nums" data-product-price>{{ settings.hero_price_todo | default: 'TODO: ₹ Selling price' }}</span>
-{%- endif -%}
+<span class="price-current tabular-nums" data-product-price>{{ target.price | money_without_trailing_zeros }}</span>
+<s class="price-tax-note tabular-nums" data-compare-price {% unless target.compare_at_price > target.price %}hidden{% endunless %}>{% if target.compare_at_price > target.price %}{{ target.compare_at_price | money_without_trailing_zeros }}{% endif %}</s>

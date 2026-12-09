@@ -20,9 +20,9 @@
                 {%- endif -%}
               </div>
               <div>
-                <div class="cart-item__title">{{ item.product_title }}</div>
+                <div class="cart-item__title">{{ item.product_title | escape }}</div>
                 {%- unless item.product_has_only_default_variant -%}
-                  <div class="cart-item__variant">{{ item.variant_title }}</div>
+                  <div class="cart-item__variant">{{ item.variant_title | escape }}</div>
                 {%- endunless -%}
                 <div class="tabular-nums">{{ item.final_line_price | money_without_trailing_zeros }}</div>
                 <div class="cart-item__controls">
@@ -48,6 +48,12 @@
             <span class="tabular-nums">{{ cart.total_price | money_without_trailing_zeros }}</span>
           </div>
           <p class="cart-drawer__note" style="margin-bottom: 16px;">{{ 'sections.cart.shipping_at_checkout' | t }}</p>
+          {% if settings.enable_gift_note %}
+            <div class="field-group">
+              <label for="MainCartNote">Gift note (optional)</label>
+              <input id="MainCartNote" name="note" type="text" maxlength="240" value="{{ cart.note | escape }}">
+            </div>
+          {% endif %}
           <button type="submit" name="checkout" class="btn-primary" style="width: 100%;">
             {{ 'sections.cart.checkout' | t }}
           </button>

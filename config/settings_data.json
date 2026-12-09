@@ -1,35 +1,12 @@
 {
   "current": {
-    "store_name": "TODO: Store name",
-    "legal_business_name": "TODO: Legal business name",
-    "business_address": "TODO: Registered street address, City, State, PIN Code, India",
-    "support_email": "TODO: support@yourdomain.in",
-    "support_phone": "TODO: +91 XXXXXXXXXX",
-    "support_whatsapp": "TODO: https://wa.me/91XXXXXXXXXX",
-    "tracking_portal_url": "TODO: Courier tracking portal URL",
-    "color_snow": "#F6FAFB",
+    "color_snow": "#FBF5E8",
     "color_pine": "#17463A",
-    "color_cranberry": "#B3203A",
+    "color_cranberry": "#A32139",
     "color_brass": "#C79A2E",
     "color_ink": "#14201C",
-    "order_cutoff_date": "2026-12-19",
-    "order_cutoff_display": "TODO: Order-by date",
     "force_new_year_mode": false,
-    "christmas_announcement": "Christmas orders: order by TODO date for pre-Christmas dispatch · Prepaid UPI & cards",
-    "new_year_announcement": "New Year 2027 gifting open · Dispatch resumes on TODO date",
-    "christmas_buybox_cutoff": "Order by TODO date for Christmas delivery",
-    "new_year_buybox_cutoff": "New Year gifting: dispatches in TODO business days",
-    "hero_price_todo": "TODO: ₹ Selling price",
     "hero_pack_count": "Pack of 4",
-    "hero_designs_info": "Red & white 3D pop-up envelope styles (Santa, Snowman, Christmas Tree & Train — TODO: confirm final 4-card mix)",
-    "hero_dimensions": "TODO: Folded & open dimensions (cm)",
-    "hero_material": "TODO: Paper GSM & envelope specs",
-    "hero_weight": "TODO: Weight in grams",
-    "shipping_charge_text": "TODO: Shipping charge",
-    "dispatch_days_text": "TODO: Dispatches in X business days",
-    "delivery_days_text": "TODO: Delivered in X–Y days across India",
-    "payment_note": "Prepaid only via Razorpay (UPI, cards, netbanking). Cash on Delivery is off.",
-    "return_damage_terms": "TODO: Confirm damaged-in-transit replacement window and return eligibility.",
     "sections": {
       "announcement-bar": {
         "type": "announcement-bar",
@@ -51,6 +28,8 @@
         "type": "footer",
         "settings": {}
       }
-    }
+    },
+    "store_name": "TODO",
+    "enable_gift_note": false
   }
 }

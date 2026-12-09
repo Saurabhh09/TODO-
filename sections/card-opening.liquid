@@ -1,9 +1,10 @@
+{% if section.settings.opening_video != blank or section.settings.opening_gif != blank or settings.hero_product.preview_asset != blank %}
 <section class="page-section page-section--winter-frost" id="how-it-opens" data-section-id="{{ section.id }}">
   <div class="container card-opening__grid">
     <div class="card-stage" data-card-stage data-open="false">
       <div class="card-stage__media">
         {%- if section.settings.opening_video != blank -%}
-          {{ section.settings.opening_video | video_tag: autoplay: false, loop: true, muted: true, playsinline: true, controls: true, class: 'hero-media__img' }}
+          {{ section.settings.opening_video | video_tag: autoplay: false, loop: true, muted: true, playsinline: true, controls: true, preload: 'none', class: 'hero-media__img' }}
         {%- elsif section.settings.opening_gif != blank -%}
           <img
             src="{{ section.settings.opening_gif | image_url: width: 900 }}"
@@ -13,7 +14,7 @@
             class="hero-media__img"
             loading="lazy"
           >
-        {%- else -%}
+        {%- elsif settings.hero_product.preview_asset != blank -%}
           <div class="popup-craft-demo" aria-live="polite">
             <div class="popup-craft-demo__back">
               <span class="placeholder-frame__tag">3D Christmas Tree &amp; Santa Express fold</span>
@@ -28,14 +29,13 @@
               >
             </div>
             <div class="popup-craft-demo__base">
-              <span class="card-stage__note">Replace with unboxing video/GIF in Theme Editor</span>
               <span class="placeholder-frame__tag">180° fold</span>
             </div>
           </div>
         {%- endif -%}
       </div>
 
-      {%- if section.settings.opening_video == blank and section.settings.opening_gif == blank -%}
+      {%- if section.settings.opening_video == blank and section.settings.opening_gif == blank and settings.hero_product.preview_asset != blank -%}
         <div class="card-stage__controls">
           <button
             type="button"
@@ -53,15 +53,14 @@
     <div>
       <h2 class="section-heading">{{ section.settings.heading | default: 'How the card opens' }}</h2>
       <p class="section-intro">
-        {{ section.settings.body | default: 'Each card arrives flat inside its envelope. As the recipient opens the cover to 180 degrees, the die-cut Christmas tree, Santa Express train, and winter scene lift into a standing display.' }}
+        {{ section.settings.body | default: 'Open the cover to reveal the folded paper scene inside.' }}
       </p>
-      <p style="font-size: 0.9375rem; color: var(--color-ink-muted);">
-        {{ section.settings.note | default: 'Space inside each card is blank for your handwritten message. You can also upload a short unboxing video or GIF directly in Theme Editor.' }}
-      </p>
+      {% if section.settings.note != blank %}<p>{{ section.settings.note | escape }}</p>{% endif %}
     </div>
   </div>
 </section>
 
+{% endif %}
 {% schema %}
 {
   "name": "How it opens",
@@ -76,13 +75,12 @@
       "type": "textarea",
       "id": "body",
       "label": "Description",
-      "default": "Each card arrives flat inside its envelope. As the recipient opens the cover to 180 degrees, the die-cut Christmas tree, Santa Express train, and winter scene lift into a standing display."
+      "default": "Open the cover to reveal the folded paper scene inside."
     },
     {
       "type": "text",
       "id": "note",
-      "label": "Secondary note",
-      "default": "Space inside each card is blank for your handwritten message."
+      "label": "Secondary note"
     },
     {
       "type": "video",

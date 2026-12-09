@@ -9,11 +9,11 @@
       {%- for block in section.blocks -%}
         <details class="faq-item" {{ block.shopify_attributes }}>
           <summary class="faq-item__summary">
-            <span>{{ block.settings.question }}</span>
+            <span>{{ block.settings.question | escape }}</span>
             <span class="faq-item__icon" aria-hidden="true">{% render 'icon', name: 'plus' %}</span>
           </summary>
           <div class="faq-item__body">
-            <p>{{ block.settings.answer }}</p>
+            <p>{{ block.settings.answer | escape | newline_to_br }}</p>
           </div>
         </details>
       {%- endfor -%}
@@ -66,42 +66,42 @@
           "type": "question",
           "settings": {
             "question": "When will my order arrive?",
-            "answer": "TODO: Update dispatch & delivery estimate in Theme Settings. Orders placed by the cutoff date ship for pre-Christmas arrival; orders after that ship for New Year gifting."
+            "answer": "Delivery options depend on the shipping address. Check the delivery section and the estimate shown at checkout."
           }
         },
         {
           "type": "question",
           "settings": {
             "question": "How do I track my parcel?",
-            "answer": "Once dispatched, you receive a tracking link by email/SMS. You can also check status anytime on our Track my order page."
+            "answer": "Open the order status link in your confirmation email. Once the parcel ships, check the tracking link in the shipping confirmation."
           }
         },
         {
           "type": "question",
           "settings": {
-            "question": "Why is Cash on Delivery not available?",
-            "answer": "We accept prepaid orders only via Razorpay (UPI apps like GPay/PhonePe/Paytm, cards, and netbanking) so orders ship directly without courier COD verification delays."
+            "question": "How can I pay?",
+            "answer": "Available payment methods are shown at checkout."
           }
         },
         {
           "type": "question",
           "settings": {
             "question": "What if a card arrives bent or damaged?",
-            "answer": "TODO: Confirm exact damage replacement window in Theme Settings (e.g. share an unboxing photo via email or WhatsApp within 48 hours of delivery)."
+            "answer": "Contact us with your order number and photos of the package and cards so we can help."
           }
         },
         {
           "type": "question",
           "settings": {
             "question": "Can I ship directly to a friend or Secret Santa match?",
-            "answer": "Yes. Enter their name, phone number, and delivery address at checkout. You can add a short gift note in the cart drawer before paying, or check TODO if printed notes are included."
+            "answer": "Yes. Enter the recipient’s name, phone number and delivery address at checkout."
           }
         },
         {
           "type": "question",
           "settings": {
             "question": "Are envelopes included with all 4 cards?",
-            "answer": "TODO: Confirm whether 4 matching envelopes and message inserts are packed with every 4-card set."
+            "answer": "Check the product details for the contents of your chosen pack."
           }
         },
         {

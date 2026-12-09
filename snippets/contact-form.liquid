@@ -1,0 +1,13 @@
+{% form 'contact', class: 'contact-form' %}
+  {% if form.posted_successfully? %}<p role="status">Thanks for your message. We’ll get back to you by email.</p>{% endif %}
+  {% if form.errors %}{{ form.errors | default_errors }}{% endif %}
+  <div class="field-group">
+    <label for="ContactEmail">Email</label>
+    <input id="ContactEmail" name="contact[email]" type="email" autocomplete="email" value="{{ form.email | escape }}" required>
+  </div>
+  <div class="field-group">
+    <label for="ContactMessage">Message</label>
+    <textarea id="ContactMessage" name="contact[body]" rows="5" required>{{ form.body | escape }}</textarea>
+  </div>
+  <button class="btn-primary" type="submit">Send message</button>
+{% endform %}

@@ -1,22 +1,30 @@
-{%- assign store_label = settings.store_name | default: 'TODO: Store name' -%}
+{%- assign store_label = settings.store_name | default: 'TODO' -%}
+{% assign page_base = routes.root_url %}
+{% unless page_base == '/' %}{% assign page_base = page_base | append: '/' %}{% endunless %}
+{% assign shop_link = routes.root_url | append: '#hero-buy-section' %}
+{% if settings.hero_product != blank %}{% assign shop_link = settings.hero_product.url %}{% endif %}
 <header class="site-header">
   <div class="container site-header__inner">
     <a href="{{ routes.root_url | default: '/' }}" class="site-header__brand">
-      {{ store_label }}
+      {{ store_label | escape }}
     </a>
 
     <nav class="site-header__nav" aria-label="Primary">
-      <a href="#how-it-opens">How it opens</a>
-      <a href="#whats-in-pack">In the pack</a>
-      <a href="#delivery-returns">Delivery</a>
-      <a href="#faq">FAQ</a>
-      <a href="/pages/track-order">{{ 'sections.header.track_order' | t }}</a>
+      {% if section.settings.menu != blank %}
+        {% for link in section.settings.menu.links %}
+          <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {% endfor %}
+      {% else %}
+        <a href="{{ shop_link }}">Shop</a>
+        <a href="{{ page_base }}pages/track-order">{{ 'sections.header.track_order' | t }}</a>
+        <a href="{{ page_base }}pages/contact">Help</a>
+      {% endif %}
     </nav>
 
     <div class="site-header__actions">
-      <a href="/pages/track-order" class="site-header__track-mobile">{{ 'sections.header.track_order' | t }}</a>
-      <button
-        type="button"
+      <a href="{{ page_base }}pages/track-order" class="site-header__track-mobile">{{ 'sections.header.track_order' | t }}</a>
+      <a
+        href="{{ routes.cart_url }}"
         class="cart-trigger"
         data-cart-drawer-open
         aria-controls="CartDrawer"
@@ -25,7 +33,7 @@
         {% render 'icon', name: 'cart' %}
         <span>{{ 'sections.header.cart' | t }}</span>
         <span class="cart-trigger__count tabular-nums" data-cart-count>{{ cart.item_count | default: 0 }}</span>
-      </button>
+      </a>
     </div>
   </div>
 </header>
@@ -33,6 +41,6 @@
 {% schema %}
 {
   "name": "Header",
-  "settings": []
+  "settings": [{ "type": "link_list", "id": "menu", "label": "Main menu" }]
 }
 {% endschema %}

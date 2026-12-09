@@ -1,47 +1,45 @@
+{% assign page_base = routes.root_url %}
+{% unless page_base == '/' %}{% assign page_base = page_base | append: '/' %}{% endunless %}
 <footer class="site-footer" data-section-id="{{ section.id }}">
   <div class="container">
     <div class="site-footer__grid">
       <div>
-        <h2 class="site-footer__heading">{{ settings.store_name | default: 'TODO: Store name' }}</h2>
-        <p style="font-size: 0.9375rem; color: rgba(246, 250, 251, 0.88); max-width: 34ch; margin-bottom: 12px;">
-          India-only gifting store. {{ settings.payment_note | default: 'Prepaid only via Razorpay (UPI, cards, netbanking). Cash on Delivery is off.' }}
-        </p>
+        <h2 class="site-footer__heading">{{ settings.store_name | default: 'TODO' | escape }}</h2>
+        <p>3D pop-up cards for festive gifting.</p>
       </div>
-
       <div>
-        <h2 class="site-footer__heading">Contact</h2>
+        <h2 class="site-footer__heading">Help</h2>
         <ul class="site-footer__list">
-          <li>Email: {{ settings.support_email | default: 'TODO: support@yourdomain.in' }}</li>
-          <li>Phone: {{ settings.support_phone | default: 'TODO: +91 XXXXXXXXXX' }}</li>
-          <li>
-            {%- assign wa = settings.support_whatsapp | default: 'TODO: https://wa.me/91XXXXXXXXXX' -%}
-            {%- if wa contains 'http' -%}
-              <a href="{{ wa }}" rel="noopener noreferrer">WhatsApp support</a>
-            {%- else -%}
-              WhatsApp: {{ wa }}
-            {%- endif -%}
-          </li>
-          <li><a href="/pages/contact">Contact page</a></li>
-          <li><a href="/pages/track-order">Track my order</a></li>
+          <li><a href="{{ page_base }}pages/contact">Contact</a></li>
+          <li><a href="{{ page_base }}pages/track-order">Track your order</a></li>
+          {%- if settings.support_email != blank -%}
+            <li><a href="mailto:{{ settings.support_email | escape }}">{{ settings.support_email | escape }}</a></li>
+          {%- endif -%}
+          {%- if settings.support_phone != blank -%}
+            <li><a href="tel:{{ settings.support_phone | remove: ' ' | escape }}">{{ settings.support_phone | escape }}</a></li>
+          {%- endif -%}
+          {%- if settings.support_whatsapp != blank -%}
+            <li><a href="{{ settings.support_whatsapp | escape }}">WhatsApp support</a></li>
+          {%- endif -%}
         </ul>
       </div>
-
-      <div>
-        <h2 class="site-footer__heading">Policies &amp; info</h2>
-        <ul class="site-footer__list">
-          <li><a href="/policies/shipping-policy">Shipping policy</a></li>
-          <li><a href="/policies/refund-policy">Refund &amp; returns</a></li>
-          <li><a href="/policies/terms-of-service">Terms of service</a></li>
-          <li><a href="/policies/privacy-policy">Privacy policy</a></li>
-          <li><a href="/pages/about">About</a></li>
-        </ul>
+      {%- if shop.policies.size > 0 -%}
+        <div>
+          <h2 class="site-footer__heading">Policies</h2>
+          <ul class="site-footer__list">
+            {%- for policy in shop.policies -%}
+              {%- if policy != blank -%}<li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>{%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+    {%- if settings.legal_business_name != blank or settings.business_address != blank -%}
+      <div class="site-footer__legal">
+        {% if settings.legal_business_name != blank %}<span>{{ settings.legal_business_name | escape }}</span>{% endif %}
+        {% if settings.business_address != blank %}<span>{{ settings.business_address | escape }}</span>{% endif %}
       </div>
-    </div>
-
-    <div class="site-footer__legal">
-      <span>Operated by: {{ settings.legal_business_name | default: 'TODO: Legal business name' }}</span>
-      <span>Address: {{ settings.business_address | default: 'TODO: Registered street address, City, State, PIN Code, India' }}</span>
-    </div>
+    {%- endif -%}
   </div>
 </footer>
 

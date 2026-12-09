@@ -1,0 +1,34 @@
+{%- liquid
+  assign message = 'Delivery options and shipping charges are confirmed at checkout.'
+  if placement == 'announcement'
+    assign message = '3D pop-up cards for festive gifting'
+  endif
+
+  assign cutoff_date = settings.order_cutoff_date | strip
+  assign cutoff_stamp = cutoff_date | append: ' 23:59:59 +0530'
+  assign cutoff_epoch = cutoff_stamp | date: '%s' | plus: 0
+  assign now_epoch = 'now' | date: '%s' | plus: 0
+
+  if settings.force_new_year_mode
+    if placement == 'announcement'
+      assign message = settings.new_year_announcement | default: message
+    else
+      assign message = settings.new_year_buybox_cutoff | default: message
+    endif
+  elsif cutoff_date.size == 10 and cutoff_epoch > 0
+    if now_epoch > cutoff_epoch
+      if placement == 'announcement'
+        assign message = settings.new_year_announcement | default: message
+      else
+        assign message = settings.new_year_buybox_cutoff | default: message
+      endif
+    else
+      if placement == 'announcement'
+        assign message = settings.christmas_announcement | default: message
+      else
+        assign message = settings.christmas_buybox_cutoff | default: message
+      endif
+    endif
+  endif
+-%}
+{{- message | escape -}}

@@ -1,70 +1,24 @@
-<section class="inner-page" data-section-id="{{ section.id }}">
+<section class="inner-page">
   <div class="container inner-page__wrap">
-    <h1 class="inner-page__title">{{ section.settings.heading | default: 'Track my order' }}</h1>
-    <p style="color: var(--color-ink-muted);">
-      {{ section.settings.intro | default: 'Enter your Shopify order number (for example, #1001) and the email or phone number used at checkout.' }}
-    </p>
-
-    <form class="track-form paper-sheet" data-track-order-form>
-      <div class="field-group">
-        <label for="track-order-number">Order number</label>
-        <input
-          id="track-order-number"
-          name="order_number"
-          type="text"
-          placeholder="#1001"
-          required
-        >
+    <h1 class="inner-page__title">Track your order</h1>
+    <div class="paper-sheet order-help">
+      <p>Open the order status link in your confirmation email to see the latest update. Once your parcel ships, use the tracking link in your shipping confirmation to follow it with the courier.</p>
+      <div class="order-help__actions">
+        {%- if shop.customer_accounts_enabled -%}
+          <a class="btn-primary" href="{{ routes.account_url }}">View your orders</a>
+        {%- endif -%}
+        {%- if settings.tracking_portal_url != blank -%}
+          <a class="btn-secondary" href="{{ settings.tracking_portal_url | escape }}">Open courier tracking</a>
+        {%- endif -%}
+        <a class="btn-secondary" href="{{ routes.root_url }}{% unless routes.root_url == '/' %}/{% endunless %}pages/contact">Get order help</a>
       </div>
-
-      <div class="field-group">
-        <label for="track-order-contact">Email or phone number</label>
-        <input
-          id="track-order-contact"
-          name="contact"
-          type="text"
-          placeholder="you@example.com or +91..."
-          required
-        >
-      </div>
-
-      <button type="submit" class="btn-primary">Check tracking details</button>
-    </form>
-
-    <div
-      class="track-result"
-      role="status"
-      aria-live="polite"
-      data-track-order-result
-      data-tracking-portal="{{ settings.tracking_portal_url | default: 'TODO: Courier tracking portal URL' | escape }}"
-      data-support-email="{{ settings.support_email | default: 'TODO: support@yourdomain.in' | escape }}"
-      data-support-whatsapp="{{ settings.support_whatsapp | default: 'TODO: https://wa.me/91XXXXXXXXXX' | escape }}"
-      hidden
-    ></div>
+    </div>
   </div>
 </section>
 
 {% schema %}
 {
-  "name": "Track my order",
-  "settings": [
-    {
-      "type": "text",
-      "id": "heading",
-      "label": "Heading",
-      "default": "Track my order"
-    },
-    {
-      "type": "textarea",
-      "id": "intro",
-      "label": "Intro copy",
-      "default": "Enter your Shopify order number (for example, #1001) and the email or phone number used at checkout."
-    }
-  ],
-  "presets": [
-    {
-      "name": "Track my order"
-    }
-  ]
+  "name": "Order tracking",
+  "settings": []
 }
 {% endschema %}

@@ -1,86 +1,24 @@
-# Paperfold India — Shopify Online Store 2.0 Theme
+# TODO Shopify theme
 
-A mobile-first, conversion-focused Shopify Online Store 2.0 theme built for an India-only 3D pop-up Christmas & New Year card gifting store.
+TODO is a Shopify Online Store 2.0 theme for a pop-up card storefront. The Liquid theme lives in this directory. The Express development server renders it with sample data for local preview.
 
-> **Important access note:** I do not have access to your Shopify Admin, store credentials, or live product database. Therefore, all unverified store facts (store name, prices, shipping fee, dispatch/delivery days, card designs, dimensions, weights, return terms, and legal business details) are wired as Theme Settings or product metafields showing `TODO` until you fill them in.
+## Local preview
 
----
+From the project root, run npm run dev and open http://localhost:3000. Set PORT in the shell if 3000 is in use. The preview marks sample products and prices and uses a local cart. Its checkout redirects to a preview page. The Vite build checks the separate React entry point.
 
-## 1. Deliverables
+## Draft theme setup
 
-- **Theme folder:** `shopify-theme/`
-- **Uploadable zip archive:** `shopify-theme.zip` (also served at `/download-theme.zip` in the local preview)
+1. In Shopify Admin, open **Online Store → Themes** and upload the project’s **shopify-theme.zip** to the theme library. Open **Customize** on the draft theme.
+2. Under **Store & Merchant Identity**, set the legal business name, registered address and actual support channels. The storefront brand defaults to **TODO**. Set an HTTPS WhatsApp link or courier tracking portal link where available.
+3. Add the verified hero product and its real variants, prices, inventory location, shipping weights, and images in Shopify. Select it in **Hero Product & Add-ons**. Configure only add-ons confirmed for launch. The homepage and purchase controls use the selected Shopify product. Add card specifications through theme settings or the single-line text metafields custom.designs, custom.dimensions, custom.material and custom.weight. Set the included envelope count on the **What is in the pack** section. Add a real opening video or GIF in **How it opens**. Prefer a clip that explains the card opening visually, with text captions if narration adds information.
+4. Create the **Contact** page with handle **contact** and template **page.contact**, plus **Track your order** with handle **track-order** and template **page.track-order**. Templates in an unpublished theme may require assignment during the release when available on the published theme. Verify both URLs and the Shopify contact form in the theme before sending customers to them. The optional header menu can link to these pages.
+5. In Shopify settings, configure India shipping coverage, INR, the verified prepaid gateway, tax settings, and policies. Enter matching shipping and returns copy in the theme only after checking actual Shopify rates and supplier terms. Configure shipping notifications and add the carrier and tracking number when orders are fulfilled. Verify order status links from an actual test order.
+6. Set the confirmed Christmas cutoff under **Christmas Cutoff & New Year Switch** using YYYY-MM-DD. The date includes the full India Standard Time day. Enter the corresponding Christmas announcement and purchase-page copy. Leave the date blank for standard delivery messaging. Add New Year copy only when the actual product and shipping window support it. The manual switch uses New Year copy where provided and standard copy elsewhere.
+7. Enable gift notes only once the supplier confirms how notes reach packing staff. Place an order from the cart drawer and verify the note on the Shopify order.
+8. Run Shopify Theme Check, and test in the unpublished theme on mobile and desktop. Check variants, cart updates and discounts, address eligibility, payment success and failure, contact form, fulfillment, tracking and refunds. Publish once the checkout and fulfillment run passes. Keep the previous theme available for rollback.
 
----
+## Packaging
 
-## 2. How to upload the theme to Shopify
+Run Shopify CLI theme check and theme package from this directory when the CLI is available. The supplied ZIP contains the Shopify assets, configuration, layout, locales, sections, snippets, and templates at its root. Application credentials, preview server files and sample order data belong outside the Shopify package.
 
-1. Log in to **Shopify Admin** -> **Online Store** -> **Themes**.
-2. Scroll to **Theme library** -> click **Add theme** -> **Upload zip file**.
-3. Upload `shopify-theme.zip`.
-4. Click **Customize** on the uploaded theme to open the Theme Editor before publishing.
-
----
-
-## 3. Theme settings & product data you must fill in
-
-Every `TODO` placeholder is visible in the Theme Editor under **Theme settings**:
-
-### A. Store & Merchant Identity (required for Razorpay verification)
-- **Store name:** Replace `TODO: Store name`
-- **Legal business name:** Replace `TODO: Legal business name`
-- **Registered business address:** Replace `TODO: Registered street address, City, State, PIN Code, India`
-- **Support email, phone, and WhatsApp link:** Replace all `TODO` values
-- **Courier / Shiprocket tracking URL:** Optional link shown on the Track my order page
-
-### B. Christmas Cutoff & New Year Switch
-- **Christmas order-by date (`YYYY-MM-DD`):** Default `2026-12-19` — change to your real dispatch cutoff. Once the current date in IST (`Asia/Kolkata`) passes this date, the announcement bar and hero buy box automatically switch to New Year 2027 copy.
-- **Order-by date display text:** Replace `TODO: Order-by date`
-- **Manual switch (`Switch store copy to New Year mode now`):** Tick this anytime to switch immediately.
-- **Announcement bar & Buy box cutoff strings:** Replace `TODO date` / `TODO business days` with your real dates.
-
-### C. Hero Product & Side Add-ons
-1. Create your **Hero Product** (3D pop-up Christmas cards, Pack of 4) and up to **3 Side Add-on Products** in **Shopify Admin > Products**.
-2. Set real **INR (`₹`) prices**, variants (if any), and upload your **real photos** and **opening video or GIF** (no supplier logos or unverified claims).
-3. In **Theme settings > Hero Product & Add-ons**, select:
-   - **Hero product**
-   - **Side add-on product 1, 2, 3**
-   - Fill `Pack size`, `Designs included`, `Card size (folded & open)`, `Paper & envelope details`, and `Pack weight`.
-4. *(Optional)* To manage pack specs per-product instead of Theme Settings, create Product Metafields under `custom`:
-   - `custom.designs` (Single line text)
-   - `custom.dimensions` (Single line text)
-   - `custom.material` (Single line text)
-   - `custom.weight` (Single line text)
-5. In **Sections > How the card opens**, upload your real **opening video (MP4)** or **opening GIF** to replace the interactive paper-fold placeholder.
-
-### D. Shipping, Delivery, Payments & Returns
-- **Shipping charge across India:** Replace `TODO: Shipping charge`
-- **Dispatch time:** Replace `TODO: Dispatches in X business days`
-- **Delivery estimate:** Replace `TODO: Delivered in X–Y days across India`
-- **Return & transit-damage policy:** Replace `TODO` with your actual damage replacement window (e.g., unboxing photo within 48 hours of delivery).
-
----
-
-## 4. Shopify Store & Razorpay Setup Checklist
-
-1. **Currency:** Go to **Settings > Store details > Store currency** and set **Indian Rupee (INR ₹)**.
-2. **Payments (Razorpay, UPI first, Prepaid only):**
-   - Go to **Settings > Payments** -> connect **Razorpay** (enable UPI, Cards, Netbanking).
-   - Do **not** activate Cash on Delivery (COD) in **Manual payment methods**.
-3. **Shipping Zones:** Go to **Settings > Shipping and delivery** -> keep only **India** active and configure your prepaid shipping rate to match the shipping charge you enter in Theme Settings.
-4. **Pages to create in Shopify Admin > Online Store > Pages:**
-   - **Track my order** (URL handle: `track-order`, Template: `page.track-order`)
-   - **Contact** (URL handle: `contact`, Template: `page.contact`)
-   - **About** (URL handle: `about`, Template: `page`)
-5. **Policies for Razorpay approval (Settings > Policies):**
-   Create or paste the policy drafts below under **Settings > Policies** (Footer links automatically point to `/policies/shipping-policy`, `/policies/refund-policy`, `/policies/terms-of-service`, `/policies/privacy-policy`):
-
-   - **Shipping Policy Draft:**
-     `[TODO: Legal business name] ships prepaid orders within India only from [TODO: City, State, PIN]. Orders placed before [TODO: Cutoff time/date] dispatch within [TODO: X business days]. Standard delivery across India takes [TODO: X–Y business days] depending on serviceable PIN codes. Shipping charges: [TODO: ₹XX / Free above ₹XXX].`
-   - **Refund & Returns Policy Draft:**
-     `Due to the seasonal and paper-craft nature of greeting cards, opened packs are not eligible for change-of-mind returns unless specified. If your parcel arrives bent, wet, or damaged in transit, email [TODO: support@yourdomain.in] or message [TODO: WhatsApp number] within [TODO: 48 hours] of delivery with your order number and clear photos of the outer parcel and damaged card for a replacement or refund.`
-   - **Terms of Service & Privacy Policy Drafts:**
-     Include `[TODO: Legal business name]`, `[TODO: Registered business address, India]`, `[TODO: support@yourdomain.in]`, and `[TODO: +91 XXXXXXXXXX]` so Razorpay compliance reviewers can verify merchant identity, grievance officer contact, and Indian jurisdiction.
-6. **Meta (Facebook & Instagram) Channel & UTMs:**
-   - Install the official **Facebook & Instagram** app from the Shopify App Store and connect your Meta Pixel + Conversions API there. Do **not** paste hardcoded pixel scripts into `theme.liquid`.
-   - `assets/theme.js` automatically captures `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, and `utm_term` from Reels/Instagram links and attaches them as cart attributes without blocking Add to Cart or Checkout events.
+Use the [Christmas Store Audit and Launch Plan](../../TODO-Christmas-Store-Plan.md) for the supplier, launch and monitoring checklist.

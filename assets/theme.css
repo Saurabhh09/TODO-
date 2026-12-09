@@ -1,4 +1,4 @@
-/* Paperfold India OS 2.0 — Layered Paper Craft Storefront Stylesheet
+/* TODO Shopify Theme — Layered Paper Craft Storefront Stylesheet
    Mobile-first at 375px -> 768px -> 1280px. Zero build step, vanilla CSS. */
 
 *,
@@ -8,12 +8,12 @@
 }
 
 :root {
-  --color-snow: #F6FAFB;
+  --color-snow: #FBF5E8;
   --color-paper: #FFFFFF;
   --color-paper-alt: #EAF3F5;
   --color-pine: #17463A;
   --color-pine-deep: #103229;
-  --color-cranberry: #B3203A;
+  --color-cranberry: #A32139;
   --color-cranberry-hover: #96192F;
   --color-brass: #C79A2E;
   --color-brass-text: #7A5B0E;
@@ -342,7 +342,7 @@ button {
   background-image:
     radial-gradient(circle at 12% 18%, rgba(23, 70, 58, 0.045) 0, rgba(23, 70, 58, 0.045) 1.5px, transparent 1.5px),
     radial-gradient(circle at 82% 72%, rgba(199, 154, 46, 0.08) 0, rgba(199, 154, 46, 0.08) 1.5px, transparent 1.5px),
-    linear-gradient(180deg, #EAF3F5 0%, #F6FAFB 58%);
+    linear-gradient(180deg, #EAF3F5 0%, #FBF5E8 58%);
   background-size: 48px 48px, 64px 64px, 100% 100%;
 }
 
@@ -609,9 +609,9 @@ button {
   justify-content: center;
   min-height: 48px;
   padding: 12px 22px;
-  background-color: var(--color-cranberry);
+  background-color: var(--color-pine);
   color: #FFFFFF;
-  border: 1.5px solid var(--color-cranberry);
+  border: 1.5px solid var(--color-pine);
   border-radius: var(--radius-cut);
   box-shadow: 3px 3px 0 var(--color-ink);
   font-size: 1rem;
@@ -620,8 +620,8 @@ button {
   transition: background-color 160ms ease, transform 160ms ease;
 }
 
-.btn-primary:hover {
-  background-color: var(--color-cranberry-hover);
+.btn-primary:hover:not(:disabled) {
+  background-color: #10372d;
 }
 
 .btn-primary:active {
@@ -750,7 +750,7 @@ button {
   flex-direction: column;
   justify-content: flex-end;
   padding: 16px;
-  background: linear-gradient(180deg, #E8F1F4 0%, #F6FAFB 68%, #DCE9EC 100%);
+  background: linear-gradient(180deg, #E8F1F4 0%, #FBF5E8 68%, #DCE9EC 100%);
   overflow: hidden;
 }
 
@@ -1402,4 +1402,76 @@ button {
 .rte h3 {
   margin-top: 24px;
   margin-bottom: 8px;
+}
+
+/* TODO seasonal storefront */
+.paper-canvas {
+  background-color: var(--color-snow);
+  background-image: radial-gradient(ellipse at top, #fffaf0, transparent 62%);
+}
+
+.announcement-bar a,
+.site-footer a {
+  color: inherit;
+}
+
+.announcement-bar a:hover,
+.site-footer a:hover,
+.policy-box a,
+.cart-drawer__view {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hero-kicker {
+  color: var(--color-cranberry);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.65rem;
+  text-transform: uppercase;
+}
+
+.hero-product__grid:not(:has(.hero-media)) {
+  grid-template-columns: minmax(0, 42rem);
+  justify-content: center;
+}
+
+.order-help,
+.contact-card,
+.product-media-empty {
+  padding: clamp(1rem, 4vw, 2rem);
+}
+
+.order-help__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.cart-drawer__feedback {
+  padding: 0 1rem;
+}
+
+.cart-drawer__view {
+  display: block;
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.preview-notice {
+  background: var(--color-snow);
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  padding: 0.35rem 1rem;
+  text-align: center;
+}
+
+.no-js [data-product-form] .variant-group,
+.no-js [data-qty-minus],
+.no-js [data-qty-plus],
+.no-js [data-gallery-thumb],
+.no-js [data-card-toggle] {
+  display: none;
 }

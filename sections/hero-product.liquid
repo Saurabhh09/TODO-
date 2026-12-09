@@ -4,15 +4,10 @@
 {%- endif -%}
 
 {%- assign current_variant = hero_product.selected_or_first_available_variant -%}
-{%- assign now_date = 'now' | date: '%Y-%m-%d' -%}
-{%- assign cutoff = settings.order_cutoff_date | default: '2026-12-19' -%}
-{%- assign is_new_year = false -%}
-{%- if settings.force_new_year_mode or now_date > cutoff -%}
-  {%- assign is_new_year = true -%}
-{%- endif -%}
 
 <section class="hero-product hero-product--winter" id="hero-buy-section" data-section-id="{{ section.id }}">
   <div class="container hero-product__grid">
+    {%- if hero_product.featured_media != blank or hero_product.preview_asset != blank -%}
     <div class="hero-media">
       <div class="hero-media__stage paper-sheet--layered hero-media__stage--winter" data-gallery-stage>
         <svg class="winter-corner winter-corner--tl" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -24,8 +19,8 @@
 
         {%- if hero_product.featured_media != blank -%}
           <img
-            src="{{ hero_product.featured_media | image_url: width: 960 }}"
-            srcset="{{ hero_product.featured_media | image_url: width: 480 }} 480w, {{ hero_product.featured_media | image_url: width: 720 }} 720w, {{ hero_product.featured_media | image_url: width: 960 }} 960w"
+            src="{{ hero_product.featured_media.preview_image | image_url: width: 960 }}"
+            srcset="{{ hero_product.featured_media.preview_image | image_url: width: 480 }} 480w, {{ hero_product.featured_media.preview_image | image_url: width: 720 }} 720w, {{ hero_product.featured_media.preview_image | image_url: width: 960 }} 960w"
             sizes="(min-width: 768px) 50vw, 100vw"
             width="960"
             height="960"
@@ -34,7 +29,7 @@
             fetchpriority="high"
             loading="eager"
           >
-        {%- else -%}
+        {%- elsif hero_product.preview_asset != blank -%}
           <img
             src="{{ 'hero-card-1.webp' | asset_url }}"
             width="680"
@@ -48,19 +43,19 @@
       </div>
 
       {%- if hero_product.media.size > 1 -%}
-        <div class="hero-media__thumbs" role="list" aria-label="Product gallery thumbnails">
+        <div class="hero-media__thumbs" role="group" aria-label="Product gallery thumbnails">
           {%- for media in hero_product.media limit: 5 -%}
             <button
               type="button"
               class="hero-media__thumb"
               data-gallery-thumb
-              data-src="{{ media | image_url: width: 960 }}"
+              data-src="{{ media.preview_image | image_url: width: 960 }}"
               data-alt="{{ media.alt | default: hero_product.title | escape }}"
               {% if forloop.first %}aria-current="true"{% endif %}
               aria-label="View image {{ forloop.index }}"
             >
               <img
-                src="{{ media | image_url: width: 160 }}"
+                src="{{ media.preview_image | image_url: width: 160 }}"
                 width="120"
                 height="120"
                 alt=""
@@ -69,7 +64,7 @@
             </button>
           {%- endfor -%}
         </div>
-      {%- elsif hero_product.featured_media == blank -%}
+      {%- elsif hero_product.preview_asset != blank -%}
         <div class="hero-media__thumbs" role="group" aria-label="Product views">
           <button
             type="button"
@@ -97,23 +92,24 @@
       {%- endif -%}
     </div>
 
+    {%- endif -%}
     <div class="hero-buybox paper-sheet hero-buybox--winter">
+      <p class="hero-kicker">Festive gifting</p>
       <h1 class="hero-buybox__title">
-        {{ hero_product.title | default: '3D pop-up Christmas cards (Pack of 4)' }}
+        {{ hero_product.title | default: '3D pop-up greeting cards' | escape }}
       </h1>
 
       <div class="hero-buybox__price-row">
-        {% render 'price', product: hero_product %}
-        <span class="price-tax-note">Incl. taxes · {{ settings.shipping_charge_text | default: 'TODO: Shipping charge' }}</span>
+        {% if current_variant.id != blank %}{% render 'price', product: hero_product %}
+        <span class="price-tax-note">{{ settings.shipping_charge_text | default: 'Shipping calculated at checkout' | escape }}</span>{% endif %}
       </div>
 
-      <div class="hero-buybox__cutoff" data-buybox-cutoff>
-        {%- if is_new_year -%}
-          {{ settings.new_year_buybox_cutoff | default: 'New Year gifting: dispatches in TODO business days' }}
-        {%- else -%}
-          {{ settings.christmas_buybox_cutoff | default: 'Order by TODO date for Christmas delivery' }}
-        {%- endif -%}
+      <div class="hero-buybox__cutoff">
+        {% render 'seasonal-message' %}
       </div>
+      {%- if current_variant.id == blank -%}
+        <p>Check back for product availability.</p>
+      {%- else -%}
 
       <form
         method="post"
@@ -125,7 +121,7 @@
         <input
           type="hidden"
           name="id"
-          value="{{ current_variant.id | default: '1001' }}"
+          value="{{ current_variant.id }}"
           data-variant-id-input
         >
 
@@ -141,7 +137,11 @@
                     name="variant_selector"
                     value="{{ variant.id }}"
                     data-variant-price="{{ variant.price | money_without_trailing_zeros }}"
-                    data-variant-available="{{ variant.available }}"
+                    {% if variant.featured_media != blank %}
+                    data-variant-image="{{ variant.featured_media.preview_image | image_url: width: 960 }}"
+                    data-variant-image-alt="{{ variant.featured_media.alt | escape }}"
+                    {% endif %}
+                    data-variant-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money_without_trailing_zeros }}{% endif %}"
                     {% if variant.id == current_variant.id %}checked{% endif %}
                     {% unless variant.available %}disabled{% endunless %}
                   >
@@ -153,6 +153,16 @@
               {%- endfor -%}
             </div>
           </fieldset>
+          <noscript>
+            <p>Choose an option on its product page.</p>
+            <ul>
+              {% for option in hero_product.variants %}
+                {% if option.available %}
+                  <li><a href="{{ hero_product.url }}?variant={{ option.id }}">{{ option.title | escape }}</a></li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </noscript>
         {%- else -%}
           <p class="variant-group__legend" style="margin-bottom: 12px;">
             Option: <strong>{{ settings.hero_pack_count | default: 'Pack of 4' }}</strong>
@@ -180,9 +190,9 @@
             name="add"
             class="btn-primary"
             data-atc-button
-            {% if hero_product != blank and current_variant.available == false %}disabled{% endif %}
+            {% if current_variant.available == false %}disabled{% endif %}
           >
-            {%- if hero_product != blank and current_variant.available == false -%}
+            {%- if current_variant.available == false -%}
               {{ 'sections.product.sold_out' | t | default: 'Sold out' }}
             {%- else -%}
               {{ 'sections.product.add_to_cart' | t | default: 'Add to cart' }}
@@ -192,10 +202,13 @@
 
         <p class="form-feedback" role="status" aria-live="polite" data-form-feedback></p>
       </form>
+      {%- endif -%}
 
       <div class="hero-buybox__meta">
-        <div><strong>Delivery:</strong> {{ settings.dispatch_days_text | default: 'TODO: Dispatches in X business days' }} · {{ settings.delivery_days_text | default: 'TODO: Delivered in X–Y days across India' }}</div>
-        <div><strong>Payments:</strong> {{ settings.payment_note | default: 'Prepaid only via Razorpay (UPI, cards, netbanking). Cash on Delivery is off.' }}</div>
+        {%- if settings.delivery_days_text != blank or settings.dispatch_days_text != blank -%}
+          <div><strong>Delivery</strong> {{ settings.dispatch_days_text | escape }} {% if settings.dispatch_days_text != blank and settings.delivery_days_text != blank %}·{% endif %} {{ settings.delivery_days_text | escape }}</div>
+        {%- endif -%}
+        {% if settings.payment_note != blank %}<div><strong>Payment</strong> {{ settings.payment_note | escape }}</div>{% endif %}
       </div>
     </div>
   </div>

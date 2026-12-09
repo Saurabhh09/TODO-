@@ -6,7 +6,9 @@
       <div class="hero-media__stage paper-sheet--layered hero-media__stage--winter" data-gallery-stage>
         {%- if product.featured_media != blank -%}
           <img
-            src="{{ product.featured_media | image_url: width: 960 }}"
+            src="{{ product.featured_media.preview_image | image_url: width: 960 }}"
+            srcset="{{ product.featured_media.preview_image | image_url: width: 480 }} 480w, {{ product.featured_media.preview_image | image_url: width: 720 }} 720w, {{ product.featured_media.preview_image | image_url: width: 960 }} 960w"
+            sizes="(min-width: 768px) 50vw, 100vw"
             width="960"
             height="960"
             alt="{{ product.featured_media.alt | default: product.title | escape }}"
@@ -25,17 +27,30 @@
             loading="eager"
           >
         {%- else -%}
-          {% render 'placeholder-media', label: 'PLACEHOLDER: Product photo', sublabel: 'Upload product photography in Shopify Admin > Products' %}
+          <p class="product-media-empty">Product photos coming soon</p>
         {%- endif -%}
       </div>
+      {% if product.media.size > 1 %}
+        <div class="hero-media__thumbs" role="group" aria-label="Product gallery">
+          {% for media in product.media limit: 6 %}
+            <button type="button" class="hero-media__thumb" data-gallery-thumb
+              data-src="{{ media.preview_image | image_url: width: 960 }}"
+              data-alt="{{ media.alt | default: product.title | escape }}"
+              aria-label="View product photo {{ forloop.index }}"
+              {% if media.id == product.featured_media.id %}aria-current="true"{% endif %}>
+              {{ media.preview_image | image_url: width: 160 | image_tag: alt: '', loading: 'lazy' }}
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
     </div>
 
     <div class="hero-buybox paper-sheet hero-buybox--winter">
-      <h1 class="hero-buybox__title">{{ product.title }}</h1>
+      <h1 class="hero-buybox__title">{{ product.title | escape }}</h1>
 
       <div class="hero-buybox__price-row">
         {% render 'price', product: product %}
-        <span class="price-tax-note">Incl. taxes · {{ settings.shipping_charge_text | default: 'TODO: Shipping charge' }}</span>
+        <span class="price-tax-note">{{ settings.shipping_charge_text | default: 'Shipping calculated at checkout' | escape }}</span>
       </div>
 
       {%- if product.description != blank -%}
@@ -43,6 +58,8 @@
           {{ product.description }}
         </div>
       {%- endif -%}
+
+      <p class="hero-buybox__cutoff">{% render 'seasonal-message' %}</p>
 
       <form
         method="post"
@@ -65,7 +82,11 @@
                     name="variant_selector"
                     value="{{ variant.id }}"
                     data-variant-price="{{ variant.price | money_without_trailing_zeros }}"
-                    data-variant-available="{{ variant.available }}"
+                    {% if variant.featured_media != blank %}
+                    data-variant-image="{{ variant.featured_media.preview_image | image_url: width: 960 }}"
+                    data-variant-image-alt="{{ variant.featured_media.alt | escape }}"
+                    {% endif %}
+                    data-variant-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money_without_trailing_zeros }}{% endif %}"
                     {% if variant.id == current_variant.id %}checked{% endif %}
                     {% unless variant.available %}disabled{% endunless %}
                   >
@@ -74,6 +95,16 @@
               {%- endfor -%}
             </div>
           </fieldset>
+          <noscript>
+            <p>Choose an option on its product page.</p>
+            <ul>
+              {% for option in product.variants %}
+                {% if option.available %}
+                  <li><a href="{{ product.url }}?variant={{ option.id }}">{{ option.title | escape }}</a></li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </noscript>
         {%- endif -%}
 
         <div class="buy-actions">
@@ -111,8 +142,10 @@
       </form>
 
       <div class="hero-buybox__meta">
-        <div><strong>Delivery:</strong> {{ settings.dispatch_days_text | default: 'TODO: Dispatches in X business days' }} · {{ settings.delivery_days_text | default: 'TODO: Delivered in X–Y days across India' }}</div>
-        <div><strong>Payments:</strong> {{ settings.payment_note | default: 'Prepaid only via Razorpay (UPI, cards, netbanking). Cash on Delivery is off.' }}</div>
+        {%- if settings.delivery_days_text != blank or settings.dispatch_days_text != blank -%}
+          <div><strong>Delivery</strong> {{ settings.dispatch_days_text | escape }} {% if settings.dispatch_days_text != blank and settings.delivery_days_text != blank %}·{% endif %} {{ settings.delivery_days_text | escape }}</div>
+        {%- endif -%}
+        {% if settings.payment_note != blank %}<div><strong>Payment</strong> {{ settings.payment_note | escape }}</div>{% endif %}
       </div>
     </div>
   </div>

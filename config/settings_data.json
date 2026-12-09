@@ -1,13 +1,28 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": {
+    "logo": "shopify://shop_images/ChatGPT_Image_Dec_9_2026_09_04_32_PM.png",
+    "favicon": "shopify://shop_images/ChatGPT_Image_Dec_9_2026_09_04_32_PM.png",
     "sections": {
       "header": {
         "type": "header",
-        "settings": {}
+        "settings": {
+          "announcement": "Christmas craft gifts for little artists"
+        }
       },
       "footer": {
         "type": "footer",
-        "settings": {}
+        "settings": {
+          "menu": ""
+        }
       }
     },
     "content_for_index": []

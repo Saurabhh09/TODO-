@@ -1,16 +1,26 @@
 <footer class="site-footer">
-  <div class="container footer-inner">
-    {% render 'brand' %}
-    <nav aria-label="Footer">
-      <a href="{{ routes.root_url }}#faq">FAQs</a>
-      {% for link in section.settings.menu.links %}
-        <a href="{{ link.url }}">{{ link.title | escape }}</a>
-      {% endfor %}
-      {% if shop.shipping_policy.body != blank %}<a href="{{ shop.shipping_policy.url }}">Shipping policy</a>{% endif %}
-      {% if shop.refund_policy.body != blank %}<a href="{{ shop.refund_policy.url }}">Return policy</a>{% endif %}
-      {% if shop.privacy_policy.body != blank %}<a href="{{ shop.privacy_policy.url }}">Privacy policy</a>{% endif %}
-    </nav>
-    <small>&copy; {{ 'now' | date: '%Y' }} PuffPop Kids</small>
+  <div class="container">
+    <div class="footer-inner">
+      {% render 'brand' %}
+      <nav aria-label="Footer">
+        <a href="{% render 'puff-contact-url' %}">Contact</a>
+        {% if pages['track-order'] != blank %}<a href="{{ pages['track-order'].url }}">Track your order</a>{% endif %}
+        <a href="{{ routes.root_url }}#faq">FAQs</a>
+        {% for link in section.settings.menu.links %}
+          <a href="{{ link.url }}">{{ link.title | escape }}</a>
+        {% endfor %}
+        {% for policy in shop.policies %}
+          {% if policy.body != blank %}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{% endif %}
+        {% endfor %}
+      </nav>
+      <small>&copy; {{ 'now' | date: '%Y' }} PuffPop Kids</small>
+    </div>
+    {% if pages.contact == blank and settings.support_email == blank %}
+      <details class="footer-contact" id="store-contact">
+        <summary>Contact PuffPop Kids</summary>
+        {% render 'contact-form' %}
+      </details>
+    {% endif %}
   </div>
 </footer>
 
@@ -18,11 +28,7 @@
 {
   "name": "Footer",
   "settings": [
-    {
-      "type": "link_list",
-      "id": "menu",
-      "label": "Support links"
-    }
+    { "type": "link_list", "id": "menu", "label": "Support links" }
   ]
 }
 {% endschema %}

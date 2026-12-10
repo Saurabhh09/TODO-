@@ -1,0 +1,50 @@
+{% if request.page_type != 'product' or product.id == settings.featured_product.id %}
+<section class="newsletter">
+  <div class="container newsletter-inner">
+    <div>
+      <h2>{{ section.settings.heading | escape }}</h2>
+      <p>{{ section.settings.copy | escape }}</p>
+    </div>
+    {% assign form_id = 'Newsletter-' | append: section.id %}
+    {% form 'customer', id: form_id, class: 'newsletter-form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label class="visually-hidden" for="NewsletterEmail-{{ section.id }}">Email address</label>
+      <div class="newsletter-fields">
+        <input id="NewsletterEmail-{{ section.id }}" type="email" name="contact[email]" value="{{ form.email | escape }}" placeholder="Email address" autocomplete="email" autocapitalize="off" required{% if form.errors %} aria-invalid="true" aria-describedby="NewsletterError-{{ section.id }}"{% endif %}>
+        <button class="button-primary" type="submit">Sign up</button>
+      </div>
+      {% if form.errors %}
+        <div id="NewsletterError-{{ section.id }}" role="alert">{{ form.errors | default_errors }}</div>
+      {% elsif form.posted_successfully? %}
+        <p role="status">Thanks for signing up!</p>
+      {% endif %}
+    {% endform %}
+  </div>
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Craft ideas in your inbox"
+    },
+    {
+      "type": "textarea",
+      "id": "copy",
+      "label": "Text",
+      "default": "Sign up for creative ideas and news from PuffPop Kids."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

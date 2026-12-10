@@ -5,11 +5,14 @@
   <div class="container header-inner">
     {% render 'brand' %}
     <nav aria-label="Main menu">
-      <a href="{{ routes.root_url }}#shop-pens">Shop the pens</a>
-      <a href="{{ routes.root_url }}#how-it-works">How it works</a>
-      <a href="{{ routes.root_url }}#faq">FAQ</a>
+      <a href="{{ routes.root_url }}#shop-pens">Shop the Pens</a>
+      <a href="{{ routes.root_url }}#how-it-works">How It Works</a>
+      <a href="{{ routes.root_url }}#faq">FAQs</a>
     </nav>
-    <a class="cart-link" href="{{ routes.cart_url }}">Cart <span>{{ cart.item_count }}</span></a>
+    <a class="cart-link" href="{{ routes.cart_url }}" aria-label="Cart, {{ cart.item_count }} items">
+      <span class="cart-icon" aria-hidden="true"></span>
+      <span class="cart-count" aria-hidden="true">{{ cart.item_count }}</span>
+    </a>
   </div>
 </header>
 
@@ -17,12 +20,7 @@
 {
   "name": "Header",
   "settings": [
-    {
-      "type": "text",
-      "id": "announcement",
-      "label": "Announcement text",
-      "default": "Christmas craft gifts for little artists"
-    }
+    { "type": "text", "id": "announcement", "label": "Announcement text", "default": "A little Christmas magic for little artists" }
   ]
 }
 {% endschema %}

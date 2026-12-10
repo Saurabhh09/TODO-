@@ -1,57 +1,87 @@
-{% liquid
-  assign featured = settings.featured_product
-  if request.page_type == 'product'
-    if featured.id == product.id
-      assign featured = product
-    else
-      assign featured = nil
-    endif
-  endif
-  assign contents = featured.metafields.custom.pack_contents.value
-%}
-<section class="container content-section">
-  <div class="pack-panel">
-    <div class="pack-mark" aria-hidden="true">✿</div>
-    <div>
-      <h2>{{ section.settings.heading | escape }}</h2>
-      {% if contents != blank %}
-        <p>{{ contents | escape | newline_to_br }}</p>
-      {% elsif featured != blank and section.settings.contents != blank %}
-        <div class="rte">{{ section.settings.contents }}</div>
-      {% else %}
-        <p>Pack contents will be listed here once confirmed.</p>
-      {% endif %}
-      {% if request.page_type == 'product' and featured.description != blank %}
-        <details class="product-details">
-          <summary>More product details</summary>
-          <div class="rte">{{ featured.description }}</div>
-        </details>
-      {% endif %}
+{% if request.page_type != 'product' or product.id == settings.featured_product.id %}
+<section class="details-band" aria-labelledby="Details-{{ section.id }}">
+  <div class="container content-section accordion-layout">
+    <h2 id="Details-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    <div class="accordion">
+      <details>
+        <summary>What’s included?</summary>
+        <div class="accordion-answer">{{ section.settings.contents }}</div>
+      </details>
+      <details>
+        <summary>How do the pens work?</summary>
+        <div class="accordion-answer">{{ section.settings.instructions }}</div>
+      </details>
+      <details>
+        <summary>Tips for the best results</summary>
+        <div class="accordion-answer">{{ section.settings.tips }}</div>
+      </details>
+      <details>
+        <summary>Safety and adult supervision</summary>
+        <div class="accordion-answer">{{ section.settings.safety }}</div>
+      </details>
+      <details>
+        <summary>Shipping and delivery</summary>
+        <div class="accordion-answer">
+          <p>Enter your shipping address at checkout to see the available options and costs.</p>
+          {% if shop.shipping_policy.body != blank %}
+  <a href="{{ shop.shipping_policy.url }}">Read the shipping policy</a>
+{% endif %}
+        </div>
+      </details>
+      <details>
+        <summary>Returns and support</summary>
+        <div class="accordion-answer">
+          <p>For help with an order or a return, contact us with your order number.</p>
+          {% if shop.refund_policy.body != blank %}
+  <a href="{{ shop.refund_policy.url }}">Read the return policy</a>
+{% endif %}
+          <a href="{% render 'puff-contact-url' %}">Contact us</a>
+        </div>
+      </details>
     </div>
   </div>
 </section>
+{% endif %}
 
 {% schema %}
 {
-  "name": "Pack contents",
+  "name": "Product details",
   "limit": 1,
   "settings": [
     {
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "What’s in the pack?"
+      "default": "The little details"
     },
     {
       "type": "richtext",
       "id": "contents",
-      "label": "Verified pack contents",
-      "info": "Used when there is a selected product and its custom.pack_contents metafield is empty."
+      "label": "Pack contents",
+      "default": "<p>One pack contains 12 colorful Popcorn Pens.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "instructions",
+      "label": "Instructions",
+      "default": "<p>Draw with the pens, then have an adult apply heat following the supplied instructions. The lines puff into a raised texture.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "tips",
+      "label": "Tips",
+      "default": "<p>Try a small practice drawing first. Follow the supplied instructions for the recommended surface and heating method.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "safety",
+      "label": "Safety",
+      "default": "<p>An adult must handle the heating step. Follow the pen and heat source instructions.</p>"
     }
   ],
   "presets": [
     {
-      "name": "Pack contents"
+      "name": "Product details"
     }
   ]
 }

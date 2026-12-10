@@ -4,6 +4,14 @@
       "type": "puff-product",
       "settings": {}
     },
+    "puff_contents": {
+      "type": "puff-contents",
+      "settings": {}
+    },
+    "childhood": {
+      "type": "puff-lifestyle",
+      "settings": {}
+    },
     "puff_demo": {
       "type": "puff-demo",
       "settings": {},
@@ -27,52 +35,84 @@
         "puff"
       ]
     },
-    "puff_contents": {
-      "type": "puff-contents",
+    "together": {
+      "type": "puff-lifestyle",
+      "settings": {
+        "color": "forest",
+        "heading": "A screen-free gift they'll love",
+        "copy": "Make a little time to draw together. This Christmas, give them something to create, share, and proudly stick on the fridge."
+      }
+    },
+    "comparison": {
+      "type": "puff-comparison",
       "settings": {}
     },
-    "puff_gifts": {
-      "type": "puff-gifts",
-      "settings": {},
-      "blocks": {
-        "christmas": {
-          "type": "christmas",
-          "settings": {}
-        },
-        "birthday": {
-          "type": "birthday",
-          "settings": {}
-        },
-        "weekend": {
-          "type": "weekend",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "christmas",
-        "birthday",
-        "weekend"
-      ]
+    "holiday_cta": {
+      "type": "puff-holiday-cta",
+      "settings": {}
     },
     "puff_faq": {
       "type": "puff-faq",
       "settings": {},
       "blocks": {
-        "question": {
+        "mechanism": {
           "type": "question",
-          "settings": {}
+          "settings": {
+            "question": "How do Popcorn Pens work?",
+            "answer": "<p>Draw first, then have an adult apply heat according to the supplied instructions to bring out the raised texture.</p>"
+          }
+        },
+        "dryer": {
+          "type": "question",
+          "settings": {
+            "question": "What do I need for heating?",
+            "answer": "<p>Have an adult check the supplied instructions for the recommended tool and heating method before starting.</p>"
+          }
+        },
+        "pack": {
+          "type": "question",
+          "settings": {
+            "question": "How many pens come in a pack?",
+            "answer": "<p>There are 12 Popcorn Pens in one pack.</p>"
+          }
+        },
+        "supervision": {
+          "type": "question",
+          "settings": {
+            "question": "Is adult supervision required?",
+            "answer": "<p>Yes. An adult must handle the heating step and follow the supplied instructions.</p>"
+          }
+        },
+        "gift": {
+          "type": "question",
+          "settings": {
+            "question": "Who might enjoy them as a Christmas gift?",
+            "answer": "<p>They’re a screen-free craft gift for kids who enjoy drawing and families who like to make things together.</p>"
+          }
         }
       },
       "block_order": [
-        "question"
+        "mechanism",
+        "dryer",
+        "pack",
+        "supervision",
+        "gift"
       ]
+    },
+    "newsletter": {
+      "type": "puff-newsletter",
+      "settings": {}
     }
   },
   "order": [
     "puff_product",
-    "puff_demo",
     "puff_contents",
-    "puff_gifts",
-    "puff_faq"
+    "childhood",
+    "puff_demo",
+    "together",
+    "comparison",
+    "holiday_cta",
+    "puff_faq",
+    "newsletter"
   ]
 }

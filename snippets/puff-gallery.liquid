@@ -1,68 +1,29 @@
-{% liquid
-  assign reference_count = 0
-  for block in blocks
-    if block.settings.image != blank
-      assign reference_count = reference_count | plus: 1
-    endif
-  endfor
-%}
-<div class="gallery" role="region" aria-label="{% if media_images != blank %}Product photos{% else %}Product preview{% endif %}" data-gallery>
-  {% if media_images != blank %}
-    <div class="gallery-strip" data-gallery-strip id="Gallery-{{ gallery_id }}" tabindex="0">
+{% assign alt_prefix = product_title | append: ' — photo ' %}
+<div class="gallery" role="region" aria-label="Product photos" data-gallery>
+  <div class="gallery-strip" data-gallery-strip id="Gallery-{{ gallery_id }}" tabindex="0" aria-label="Product photo gallery">
+    {% for media in media_images %}
+      {% liquid
+        assign image_loading = 'lazy'
+        assign priority = 'auto'
+        if media.id == active_media.id
+          assign image_loading = 'eager'
+          assign priority = 'high'
+        endif
+        assign fallback_alt = alt_prefix | append: forloop.index
+        assign image_alt = media.alt | default: media.preview_image.alt | default: fallback_alt
+      %}
+      <figure id="Image-{{ gallery_id }}-{{ media.id }}" class="gallery-frame" data-media-id="{{ media.id }}">
+        {{ media.preview_image | image_url: width: 1360 | image_tag: widths: '360, 540, 720, 960, 1360', sizes: '(min-width: 1280px) 600px, (min-width: 850px) 48vw, 94vw', loading: image_loading, fetchpriority: priority, alt: image_alt }}
+      </figure>
+    {% endfor %}
+  </div>
+  {% if media_images.size > 1 %}
+    <div class="gallery-thumbs" aria-label="Select product photo">
       {% for media in media_images %}
-        <figure id="Image-{{ gallery_id }}-{{ media.id }}" class="gallery-frame" data-media-id="{{ media.id }}">
-          {% if media.id == active_media.id %}
-            {{ media.preview_image | image_url: width: 1440 | image_tag: widths: '360, 540, 720, 960, 1440', sizes: '(min-width: 900px) 55vw, 100vw', loading: 'eager', fetchpriority: 'high' }}
-          {% else %}
-            {{ media.preview_image | image_url: width: 1440 | image_tag: widths: '360, 540, 720, 960, 1440', sizes: '(min-width: 900px) 55vw, 100vw', loading: 'lazy' }}
-          {% endif %}
-        </figure>
+        <a href="#Image-{{ gallery_id }}-{{ media.id }}" data-gallery-link="{{ media.id }}" aria-label="Show product photo {{ forloop.index }} of {{ media_images.size }}"{% if media.id == active_media.id %} aria-current="true"{% endif %}>
+          {{ media.preview_image | image_url: width: 144 | image_tag: widths: '72, 144', sizes: '64px', alt: '', loading: 'lazy' }}
+        </a>
       {% endfor %}
     </div>
-    {% if media_images.size > 1 %}
-      <div class="gallery-thumbs" aria-label="Select product photo">
-        {% for media in media_images %}
-          <a href="#Image-{{ gallery_id }}-{{ media.id }}" data-gallery-link="{{ media.id }}" aria-label="Show product photo {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}>
-            {{ media.preview_image | image_url: width: 144 | image_tag: widths: '72, 144', sizes: '64px', alt: '', loading: 'lazy' }}
-          </a>
-        {% endfor %}
-      </div>
-      <span hidden data-initial-media="{{ active_media.id }}"></span>
-    {% endif %}
-  {% elsif reference_count > 0 %}
-    <div class="gallery-strip" data-gallery-strip tabindex="0">
-      {% for block in blocks %}
-        {% if block.settings.image != blank %}
-          <figure id="Image-{{ gallery_id }}-{{ block.id }}" class="gallery-frame gallery-reference" data-media-id="{{ block.id }}" {{ block.shopify_attributes }}>
-            {{ block.settings.image | image_url: width: 1440 | image_tag: widths: '360, 540, 720, 960, 1440', sizes: '(min-width: 900px) 55vw, 100vw', loading: 'lazy' }}
-            <figcaption>{{ block.settings.caption | escape }}</figcaption>
-          </figure>
-        {% endif %}
-      {% endfor %}
-    </div>
-    {% if reference_count > 1 %}
-      <div class="gallery-thumbs" aria-label="Select reference image">
-        {% assign reference_index = 0 %}
-        {% for block in blocks %}
-          {% if block.settings.image != blank %}
-            {% assign reference_index = reference_index | plus: 1 %}
-            <a href="#Image-{{ gallery_id }}-{{ block.id }}" data-gallery-link="{{ block.id }}" aria-label="Show reference image {{ reference_index }}"{% if reference_index == 1 %} aria-current="true"{% endif %}>
-              {{ block.settings.image | image_url: width: 144 | image_tag: widths: '72, 144', sizes: '64px', alt: '', loading: 'lazy' }}
-            </a>
-          {% endif %}
-        {% endfor %}
-      </div>
-    {% endif %}
-  {% else %}
-    <figure class="gallery-placeholder">
-      <div class="art-paper" aria-hidden="true">
-        <span class="art-star art-star-left">✦</span>
-        <span class="art-star art-star-right">✧</span>
-        <div class="rainbow">
-          <span></span><span></span><span></span><span></span>
-        </div>
-      </div>
-      <figcaption>Illustration · Product photos coming soon</figcaption>
-    </figure>
   {% endif %}
 </div>

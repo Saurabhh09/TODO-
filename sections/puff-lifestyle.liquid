@@ -1,0 +1,82 @@
+{% if request.page_type != 'product' or product.id == settings.featured_product.id %}
+{% liquid
+  assign lifestyle_asset = 'puff-holiday-drawing.webp'
+  assign lifestyle_alt = 'Child holding up a drawing of a Christmas tree'
+  assign asset_width = 1200
+  assign asset_height = 900
+  if section.settings.color == 'forest'
+    assign lifestyle_asset = 'puff-holiday-together.webp'
+    assign lifestyle_alt = 'Parent and child making Christmas crafts together'
+  endif
+%}
+<section class="lifestyle lifestyle--{{ section.settings.color }}" aria-labelledby="LifestyleHeading-{{ section.id }}">
+  <div class="lifestyle-copy">
+    <h2 id="LifestyleHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    <p>{{ section.settings.copy | escape }}</p>
+  </div>
+  <figure class="lifestyle-image">
+    {% if section.settings.image != blank %}
+      {{ section.settings.image | image_url: width: 1440 | image_tag: widths: '400, 600, 800, 1000, 1440', sizes: '(min-width: 850px) 50vw, 100vw', loading: 'lazy' }}
+    {% else %}
+      <img
+        src="{{ lifestyle_asset | asset_url }}"
+        srcset="{% if section.settings.color == 'forest' %}{{ 'puff-holiday-together-small.webp' | asset_url }}{% else %}{{ 'puff-holiday-drawing-small.webp' | asset_url }}{% endif %} 600w, {{ lifestyle_asset | asset_url }} 1200w"
+        sizes="(min-width: 850px) 50vw, 100vw"
+        alt="{{ lifestyle_alt }}"
+        width="{{ asset_width }}"
+        height="{{ asset_height }}"
+        loading="lazy"
+        decoding="async"
+      >
+      <figcaption>Lifestyle illustration</figcaption>
+    {% endif %}
+  </figure>
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Holiday craft story",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color",
+      "label": "Color and layout",
+      "options": [
+        {
+          "value": "cherry",
+          "label": "Cherry, text first"
+        },
+        {
+          "value": "forest",
+          "label": "Forest, image first"
+        }
+      ],
+      "default": "cherry"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Made for kids who love to draw"
+    },
+    {
+      "type": "textarea",
+      "id": "copy",
+      "label": "Text",
+      "default": "Give their imagination a whole new dimension. From colorful doodles to festive masterpieces, there’s something new to proudly show off."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Lifestyle photo",
+      "info": "Use a 4:3 image with centered subjects."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Holiday craft story"
+    }
+  ]
+}
+{% endschema %}

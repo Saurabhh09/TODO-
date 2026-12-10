@@ -1,0 +1,37 @@
+{% if request.page_type != 'product' or product.id == settings.featured_product.id %}
+<section class="holiday-cta content-section">
+  <div class="container">
+    <div class="holiday-panel">
+      <h2>{{ section.settings.heading | escape }}</h2>
+      <p>{{ section.settings.copy | escape }}</p>
+      <a class="button-primary" href="#purchase-panel">Shop Popcorn Pens</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Christmas shop link",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Gift a little Christmas magic"
+    },
+    {
+      "type": "textarea",
+      "id": "copy",
+      "label": "Text",
+      "default": "Surprise your little artist with colorful creativity and a whole new way to draw."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Christmas shop link"
+    }
+  ]
+}
+{% endschema %}

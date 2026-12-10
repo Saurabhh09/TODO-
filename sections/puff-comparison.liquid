@@ -1,0 +1,41 @@
+{% if request.page_type != 'product' or product.id == settings.featured_product.id %}
+<section class="comparison-band">
+  <div class="container content-section comparison-inner">
+    <h2 id="Compare-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    <table class="comparison-table" aria-labelledby="Compare-{{ section.id }}">
+      <thead>
+        <tr>
+          <th scope="col">Feature</th>
+          <th scope="col">PuffPop Kids</th>
+          <th scope="col">Flat-ink markers</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Colorful drawings</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Heat-activated raised texture</th><td>Yes</td><td><span aria-hidden="true">—</span><span class="visually-hidden">No</span></td></tr>
+        <tr><th scope="row">Screen-free creativity</th><td>Yes</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Marker comparison",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A new way to color"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marker comparison"
+    }
+  ]
+}
+{% endschema %}

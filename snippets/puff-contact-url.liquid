@@ -1,0 +1,7 @@
+{%- if pages.contact != blank -%}
+  {{- pages.contact.url -}}
+{%- elsif settings.support_email != blank -%}
+  mailto:{{- settings.support_email | escape -}}
+{%- else -%}
+  #store-contact
+{%- endif -%}

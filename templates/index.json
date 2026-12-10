@@ -1,59 +1,103 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "puff_product": {
       "type": "puff-product",
-      "settings": {}
+      "settings": {
+        "eyebrow": "Christmas magic for little artists",
+        "heading": "Make Their Christmas Pop!",
+        "product_name": "Magic 3D Popcorn Pens",
+        "intro": "Turn everyday drawings into colorful, raised artwork. A creative Christmas gift for your little artist.",
+        "pack_label": "12-Pen Christmas Pack",
+        "sticky": true
+      }
     },
     "puff_contents": {
       "type": "puff-contents",
-      "settings": {}
+      "settings": {
+        "heading": "The little details",
+        "contents": "<p>One pack contains 12 colorful Popcorn Pens.</p>",
+        "instructions": "<p>Draw with the pens, then have an adult apply heat following the supplied instructions. The lines puff into a raised texture.</p>",
+        "tips": "<p>Try a small practice drawing first. Follow the supplied instructions for the recommended surface and heating method.</p>",
+        "safety": "<p>An adult must handle the heating step. Follow the pen and heat source instructions.</p>"
+      }
     },
     "childhood": {
       "type": "puff-lifestyle",
-      "settings": {}
+      "settings": {
+        "color": "cherry",
+        "heading": "Made for kids who love to draw",
+        "copy": "Give their imagination a whole new dimension. From colorful doodles to festive masterpieces, there’s something new to proudly show off.",
+        "image": "shopify://shop_images/0d755fc1-455e-4cff-9837-87ff0e840937.png"
+      }
     },
     "puff_demo": {
       "type": "puff-demo",
-      "settings": {},
       "blocks": {
         "draw": {
           "type": "draw",
-          "settings": {}
+          "settings": {
+            "title": "Draw",
+            "description": "Make a colorful drawing with the pens."
+          }
         },
         "heat": {
           "type": "heat",
-          "settings": {}
+          "settings": {
+            "title": "Adult heats",
+            "description": "A grown-up applies heat following the instructions supplied with the pens."
+          }
         },
         "puff": {
           "type": "puff",
-          "settings": {}
+          "settings": {
+            "title": "Puff",
+            "description": "Watch the lines rise into a textured finish."
+          }
         }
       },
       "block_order": [
         "draw",
         "heat",
         "puff"
-      ]
+      ],
+      "settings": {
+        "heading": "Three steps to puffy art",
+        "caption": ""
+      }
     },
     "together": {
       "type": "puff-lifestyle",
       "settings": {
         "color": "forest",
         "heading": "A screen-free gift they'll love",
-        "copy": "Make a little time to draw together. This Christmas, give them something to create, share, and proudly stick on the fridge."
+        "copy": "Make a little time to draw together. This Christmas, give them something to create, share, and proudly stick on the fridge.",
+        "image": "shopify://shop_images/d1424a9c-9ccd-41d4-b8f2-1bae7d7924c2.png"
       }
     },
     "comparison": {
       "type": "puff-comparison",
-      "settings": {}
+      "settings": {
+        "heading": "A new way to color"
+      }
     },
     "holiday_cta": {
       "type": "puff-holiday-cta",
-      "settings": {}
+      "settings": {
+        "heading": "Gift a little Christmas magic",
+        "copy": "Surprise your little artist with colorful creativity and a whole new way to draw."
+      }
     },
     "puff_faq": {
       "type": "puff-faq",
-      "settings": {},
       "blocks": {
         "mechanism": {
           "type": "question",
@@ -97,11 +141,17 @@
         "pack",
         "supervision",
         "gift"
-      ]
+      ],
+      "settings": {
+        "heading": "Questions, answered"
+      }
     },
     "newsletter": {
       "type": "puff-newsletter",
-      "settings": {}
+      "settings": {
+        "heading": "Craft ideas in your inbox",
+        "copy": "Sign up for creative ideas and news from PuffPop Kids."
+      }
     }
   },
   "order": [
